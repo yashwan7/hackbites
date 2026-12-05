@@ -1,0 +1,33 @@
+{
+  "schema": "triarch-nxp-link-model/1",
+  "status": "pending_owner_approval",
+  "approval": {
+    "approved_by": null,
+    "approved_on": null,
+    "prediction_target": null,
+    "failure_event_definition": null,
+    "prediction_horizon_ms": null,
+    "feature_window_ms": null,
+    "label_rules": null,
+    "confidence_calibration": null,
+    "jitter_statistic": null
+  },
+  "model_version": null,
+  "artifact": { "path": null, "sha256": null, "training_sessions": null, "held_out_sessions": null },
+  "quantization": {
+    "scheme": "per-tensor affine int8, symmetric int8 weights (zero point 0), int32 bias and accumulator",
+    "input_order": ["rssi_dbm_milli", "pdr_permille", "rtt_ms_milli", "jitter_ms_milli", "max_loss_burst", "availability_permille"],
+    "input": [
+      { "feature": "rssi_dbm_milli", "offset": null, "mult": null, "shift": null, "zero_point": null, "clip": [-128, 127] },
+      { "feature": "pdr_permille", "offset": null, "mult": null, "shift": null, "zero_point": null, "clip": [-128, 127] },
+      { "feature": "rtt_ms_milli", "offset": null, "mult": null, "shift": null, "zero_point": null, "clip": [-128, 127] },
+      { "feature": "jitter_ms_milli", "offset": null, "mult": null, "shift": null, "zero_point": null, "clip": [-128, 127] },
+      { "feature": "max_loss_burst", "offset": null, "mult": null, "shift": null, "zero_point": null, "clip": [-128, 127] },
+      { "feature": "availability_permille", "offset": null, "mult": null, "shift": null, "zero_point": null, "clip": [-128, 127] }
+    ],
+    "accumulator_bits": 32,
+    "layers": [],
+    "head": { "score_index": null, "risk_index": null, "confidence_index": null, "zero_point": null, "mult": null, "shift": null }
+  },
+  "golden_vectors": []
+}
