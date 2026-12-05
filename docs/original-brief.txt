@@ -1,0 +1,283 @@
+Historical user brief. See ARCHITECTURE.md and HANDOFF.md for implemented behavior, safety decisions and deferred hardware. The hardware and carbon assumptions below are unverified proposals.
+
+TRIARCH — Master Engineering & Integration Specification
+
+(Unifying BreatheNet + REsq-mesh + Carbon-Mesh / ₹uta into one Offline-First Smart Building & City Safety Mesh)
+
+1. Mission, Narrative & Scope Lock
+
+TRIARCH is a single offline-first cyber-physical system built on top of the existing REsq-mesh workspace (/Users/yashwanth/Documents/TRIARCH) and ported modules from https://github.com/yashwan7/Carbon-Mesh:
+
+Daily Mode — BreatheNet + Carbon-Mesh (Prevent & Earn):
+Two ESP32 edge nodes monitor indoor air quality (MQ135, MQ3, DHT11, sound), flame hazard, daylight (LDR), and power draw (ACS712).
+Edge nodes autonomously control a fan relay and window/shade servo (LDR + servo), reducing energy waste and pollutant exposure.
+ACS712 power savings are converted via statutory Indian grid factors (0.716 kg CO2e/kWh) in a tamper-evident SHA-256 hash-chained SQLite WAL ledger into CCTS Carbon Credits (₹-Credits) with an institutional Credit Sale / Offset Desk.
+Crisis Mode — BreatheNet → REsq-mesh (Detect, Act & Rescue Offline):
+Smoke, alcohol/VOC spike, flame, or a physical/UI SOS drops the Room Air & Safety Health Score, triggers the fan/exhaust relay + buzzer + OLED/2.8" touch alert, and emits an HMAC-SHA256 signed SOS capsule with GPS coordinates (plus resident Blood Group if an RFID badge is tapped).
+The REsq-mesh city command engine plots the SOS on an offline-capable City Triage Map, checks nearby Hospitals (ICU/beds), Blood Banks, and Pharmacies (oxygen/burn kits/inhalers), dispatches responders, and generates a verifiable local AI action plan (Ollama with deterministic heuristic fallback).
+Resilience Mode:
+Unplugging external internet keeps everything operational over local LAN/Wi-Fi AP (ESP32 ↔ Arduino UNO Q gateway), offline map tiles/grid fallback, local SQLite WAL, ESP32 200-packet RAM ring buffer, and rule-based AI fallback.
+Mandatory Removals ("Anti-Khichdi" Scope Cleanup)
+
+Do NOT include or expose these in the active TRIARCH navigation, pitch UI, or new code:
+
+From Carbon-Mesh: Remove Compost Nest (Node B wet waste / soil / rain / pump), Eco Commute, Spend Log, Green Mart, Eco Tribe, and Chotu-Eco (replace Chotu-Eco with one serious unified AI Copilot across all 3 pillars).
+From REsq-mesh: Remove from primary UI/navigation EyeGazeAlertModal, EOGSecurityView, sensors/eog_dsp triggers, standalone Model Bakeoff view, CDC / DLQ view, DigitalOcean modal, and Sarvam multi-language showcase clutter (keep HospitalCapacity, BloodBankNetwork, PharmacyNetwork integrated into the City Emergency Map & Response workflow).
+From BreatheNet: Do not present RFID as attendance or sound as a separate "noise stress" module. Fold sound silently into the Room Air & Safety Health Score, and use RFID strictly for Responder/Warden Badge Acknowledge & Reset and Resident Emergency Blood-Group ID.
+2. Existing Codebases to Reuse (Exact Inventory)
+A. Base Workspace (REsq-mesh in /Users/yashwanth/Documents/TRIARCH)
+Backend Core (backend/merge_engine/):
+service.py: FastAPI service on :8000 with CORS + WebSocket /ws (broadcast_ws), hospital capacity state, blood bank, dispatch, sensors, triage, timeline, CDC, DigitalOcean, and EOG routes.
+models.py: Pydantic models (CaseCapsule, Vitals, GPSLocation, TriageEvaluationResponse, TimelineIncident, HospitalCapacityData, BedUnit, CriticalResource, BloodInventoryUnit, BloodBankFacility, BloodRequestOrder, BloodTransferManifest).
+engine.py: SyncAndMergeEngine (HMAC verification, sequence/vital deduplication, medication conflict flagging, timeline generation via OLLAMA_HOST / OLLAMA_MODEL).
+prompt_engine.py: calculate_clinical_metrics() implementing priority_score = (severity * time_sensitivity) / max(time_to_help, 0.1), delay-aware modes (ACUTE_STABILIZATION <= 0.5h, PROLONGED_FIELD_CARE >= 24h, else TACTICAL_STANDARD), and deterministic heuristic fallback with evaluation_source.
+capsule_security.py: sign_capsule() / verify_capsule() using json.dumps(clean_dict, sort_keys=True, separators=(',', ':')).
+blood_bank_engine.py & dispatch_engine.py: Real Bengaluru Koramangala verified hospital coordinates (VERIFIED_HOSPITALS, DEFAULT_ANCHOR 12.9352, 77.6244), blood inventory/transfer state, and atomic asyncio dispatch coordinator.
+Dashboard (dashboard/):
+package.json: React 19, Vite 8, Tailwind CSS v4 (@tailwindcss/vite), leaflet + react-leaflet, lucide-react.
+vite.config.js: Dev port 5173, proxies /api -> http://127.0.0.1:8000 and /ws -> ws://127.0.0.1:8000.
+App.jsx & components: TriageMap.jsx (note: strip any hardcoded fallback API key and ensure offline Leaflet mode works cleanly with no internet), HospitalCapacity.jsx, BloodBankNetwork.jsx, PharmacyNetwork.jsx, HarmRankedQueue.jsx, AIReports.jsx, SyncConflictTimeline.jsx, NetworkBar.jsx.
+Firmware (firmware/):
+esp32_resqmesh_node.ino, esp32_relay_node.ino, and rc522.c under firmware/nxp_mcxn236/src/.
+B. Modules to Port from Carbon-Mesh (https://github.com/yashwan7/Carbon-Mesh)
+hub/config.py: NODE_KEYS, MAINS_VOLTAGE_V = 230.0, POWER_FACTOR = 0.92, SQLITE_DB_PATH.
+hub/database.py: SQLite WAL mode (PRAGMA journal_mode=WAL; PRAGMA synchronous=NORMAL; PRAGMA foreign_keys=ON;) with tables readings, emissions, factors, runs, events, recs, devices.
+hub/ledger/security.py: Canonical signing contract f"{node}|{seq}|{ts_val}|{canonical_json(payload)}" with HMAC-SHA256 + hmac.compare_digest().
+hub/ledger/chain.py: Genesis hash "0" * 64, compute_record_hash() = SHA256(f"{prev_hash}:{node}:{seq}:{ts_str}:{payload_str}:{sig}"), append_to_ledger(), verify_ledger().
+hub/api/routes_ingest.py: Replay protection (if packet.seq <= last_seq: raise 409), failed-sig logging (sig_ok = 0 + sig_failures + 1 + 401), /api/ingest/batch sorted by seq.
+hub/api/routes_runs.py & routes_ledger.py & routes_emissions.py: baseline vs optimized run comparison, ledger verification & tamper_demo, summary/breakdown/timeseries.
+hub/engine/emission_engine.py & data/factors.yaml: elec_in_grid_2024 = 0.716 kg CO2e/kWh (CEA v19.0).
+hub/advisor/validator.py: validate_numbers_in_text() regex guardrail preventing LLM numeric hallucination.
+src/components/WalletCCTS.jsx: 1 ₹-Credit = ₹10 INR, 70% direct retainable / 30% green resilience fund split.
+firmware/common/ (crypto.c, packet.h, ring_buffer.c, config.h) and firmware/node_a_bridge_esp32/node_a_bridge_esp32.ino: Offline 200-packet ring buffer + /api/time clock sync + batch flush.
+3. Target Hardware Architecture & Exact ESP32 Pinout
+Critical ESP32 Electrical & Firmware Constraints (MUST Follow)
+ADC2 + Wi-Fi/ESP-NOW Conflict: On ESP32, ADC2 (GPIO 0, 2, 4, 12–15, 25–27) fails when Wi-Fi or ESP-NOW is enabled. All analog sensors (MQ135, LDR, MQ3, Sound, ACS712) MUST connect strictly to ADC1 pins (GPIO 32, 33, 34, 35, 36, 39). (Note: GPIO 34–39 are input-only with no internal pull-up/pull-down.)
+5V → 3.3V Voltage Dividers: MQ135, MQ3, and ACS712 run on 5V and can output >3.3V analog voltage. Use a resistive divider (e.g., 10kΩ series + 20kΩ to GND, ratio 0.667 -> 5V scales to 3.33V) or clamp safely before ESP32 ADC1 pins.
+Power Isolation: MQ135 (~150 mA), MQ3 (~150 mA), Servo (500+ mA surge), and Relay coil (~70 mA) will brown out an ESP32 if drawn from the ESP32 3.3V pin or a weak USB port. Power sensors/servo/relay from a dedicated regulated 5V rail sharing common GND with the ESP32s.
+Boot-Strapping Safety: Keep GPIO 0, GPIO 2, GPIO 12 (MTDI), GPIO 15 free of external pull-ups/pull-downs that break boot.
+Node 1 — ESP32 (node_breathe_1: Air, Fire, Light, Shade/Window Servo, OLED, RFID)
+Component	Interface	ESP32 Pin	Notes
+MQ135 (Air/Smoke AO)	Analog (ADC1)	GPIO 34	Via 5V→3.3V voltage divider; 30s baseline calibration at boot
+LDR (Ambient Light)	Analog (ADC1)	GPIO 35	Voltage divider with 10kΩ resistor to 3.3V
+Flame Sensor (DO)	Digital Input	GPIO 32	Active LOW/HIGH configurable (FLAME_ACTIVE_LOW macro); optional AO on GPIO 33
+DHT11 (Temp/Humidity)	Digital 1-Wire	GPIO 4	External 4.7kΩ–10kΩ pull-up to 3.3V recommended
+Servo (Shade/Window)	PWM (LEDC 50Hz)	GPIO 13	0° = closed, 90° = open for daylight/airflow
+OLED SSD1306 (128x64)	I2C (0x3C)	SDA=21, SCL=22	Live Room Score, Gas/Flame status, Sync queue count
+RC522 RFID (Optional on Node 1 or Gateway)	SPI	SS=5, SCK=18, MOSI=23, MISO=19, RST=17	Scans Resident Blood-Group ID or Warden/Medic Badge
+Buzzer / Alert LED	Digital Output	GPIO 25 / GPIO 26	Local audible/visual alarm on CRITICAL_HAZARD
+Node 2 — ESP32 (node_breathe_2: Alcohol/VOC, Sound, Current, Fan Relay, GPS)
+Component	Interface	ESP32 Pin	Notes
+MQ3 (Alcohol/VOC AO)	Analog (ADC1)	GPIO 34	Via 5V→3.3V voltage divider
+Sound Sensor (AO)	Analog (ADC1)	GPIO 35	Sample 50ms peak-to-peak RMS amplitude; folded silently into Room Score
+ACS712 (Current Sensor)	Analog (ADC1)	GPIO 32	Via 5V→3.3V divider; RMS over 200ms (10 mains cycles @ 50Hz), ACS712_SENSITIVITY_V_A = 0.185f (5A) or 0.100f (20A), noise floor < 0.05A
+Fan Relay	Digital Output	GPIO 26	Controls ventilation fan; hysteresis prevents relay chatter
+GPS NEO-6M	UART2 (9600 baud)	RX=16, TX=17	Parses NMEA $GPGGA/$GPRMC; if indoor satellite fix = 0, falls back to configured BUILDING_LAT/BUILDING_LNG (fix_type = "CACHED_ANCHOR")
+SOS Panic Button	Digital Input	GPIO 25	INPUT_PULLUP, 50ms debounce; triggers immediate emergency SOS capsule
+Gateway — Arduino UNO Q (Debian Linux + 2.8" Touch Display + Phone Web Host)
+Network Topology (Two Supported Modes, Zero Internet Required):
+Primary (Wi-Fi AP / Local LAN): UNO Q runs hotspot/LAN at fixed IP (e.g. 192.168.50.10:8000). Both ESP32s POST signed packets to /api/ingest and sync clock via GET /api/time every 2–5 seconds. If offline, ESP32s buffer up to 200 packets in ring_buffer_t and flush via POST /api/ingest/batch in chronological seq order on reconnect.
+Backup / Long-Range Relay (nRF24 or ESP-NOW Bridge): If Wi-Fi AP is unavailable, Node 1/2 forward IncidentMessage structs over ESP-NOW (using esp32_relay_node.ino pattern) or nRF24L01 to a USB-attached bridge ESP32/Arduino streaming newline JSON over Serial (115200 baud) into a small Python serial-to-/api/ingest forwarder on UNO Q.
+Displays:
+2.8" Touch Display on UNO Q opens Chromium/kiosk directly at http://127.0.0.1:8000/kiosk (or :5173/kiosk).
+Phones on the same local Wi-Fi AP open http://192.168.50.10:8000/ for the full mobile-responsive dashboard.
+4. Sensor Scoring, Closed-Loop Logic & Carbon Math
+A. 30-Second Baseline Calibration
+
+On boot (or via POST /api/breathenet/calibrate), sample 20–30 readings to store mq135_base, mq3_base, sound_base, acs712_zero_v. Compute deltas as positive excess above baseline so smoke/alcohol demos work reliably regardless of room ambient air:
+
+mq135_excess = max(0, mq135_raw - mq135_base)
+mq3_excess = max(0, mq3_raw - mq3_base)
+sound_excess = max(0, sound_rms - sound_base)
+B. Transparent Room Air & Safety Health Score (0.0 – 100.0)
+
+Compute deterministically on gateway (and mirror rough thresholds on ESP32 for instant local actuation even if gateway is down):
+
+text
+penalty_air   = min(45.0, (mq135_excess / 400.0) * 45.0)
+penalty_voc   = min(25.0, (mq3_excess   / 350.0) * 25.0)
+penalty_therm = min(15.0, max(0.0, abs(temp_c - 25.0) - 4.0) * 1.5 + max(0.0, rh_pct - 70.0) * 0.4)
+penalty_sound = min(15.0, (sound_excess / 300.0) * 15.0)   # silent acoustic component
+raw_score = max(0.0, 100.0 - (penalty_air + penalty_voc + penalty_therm + penalty_sound))
+if flame_detected:
+    score = min(raw_score, 10.0)
+    hazard_state = "CRITICAL_FIRE"
+elif raw_score < 35.0 or mq135_excess > 600 or mq3_excess > 500:
+    hazard_state = "CRITICAL_GAS"
+elif raw_score < 70.0:
+    hazard_state = "DEGRADED_AIR"
+else:
+    hazard_state = "OPTIMAL"
+C. Closed-Loop Actuation Rules (With Hysteresis)
+Fan Relay (Node 2):
+Turn ON (relay = 1) when hazard_state != "OPTIMAL" (score < 70 or flame_detected).
+Turn OFF (relay = 0) only when score >= 78 for 3 consecutive cycles (~15s) and not manually locked.
+Daylight & Ventilation Servo (Node 1):
+Open (servo_angle = 90) when hazard_state in {"DEGRADED_AIR", "CRITICAL_GAS"} OR (ldr_pct >= 60 and daytime daylight-harvesting policy active).
+Close (servo_angle = 0) if flame_detected (unless smoke exhaust policy configured; document toggle clearly — default: OPEN for smoke/gas ventilation, CLOSED only under manual override) or night low-light (ldr_pct < 30 and OPTIMAL).
+SOS Auto-Escalation (BreatheNet → REsq-mesh):
+If hazard_state in {"CRITICAL_FIRE", "CRITICAL_GAS"} for >= 2 consecutive cycles OR physical SOS button pressed:
+Auto-emit signed SOS CaseCapsule with gps = {lat, lng}, red_flags = ["SMOKE_GAS_EXPOSURE" | "ACTIVE_FLAME"], triage_color = "RED", and attached RFID resident blood group if scanned.
+D. Energy, Carbon, Exposure & Credit Formulas
+Power & Carbon (from Carbon-Mesh emission_engine.py + factors.yaml):
+power_w = 230.0 * current_a * 0.92
+energy_kwh = (power_w / 1000.0) * (interval_s / 3600.0)
+baseline_power_w: Average power_w from active "baseline" run (or configured room baseline e.g. 120.0 W when fan+light run unoptimized).
+energy_saved_kwh = max(0.0, ((baseline_power_w - power_w) / 1000.0) * (interval_s / 3600.0))
+co2_avoided_kg = energy_saved_kwh * 0.716 (Source: elec_in_grid_2024, CEA CO2 Baseline v19.0)
+Exposure Hours Avoided:
+Track cumulative seconds where score < 70 AND automated fan/servo mitigation actively reduced hazard delta back toward safe levels, weighted by room occupancy count (default = 4 for hostel/clinic room or dynamic RFID count), converted to occupant-hours. Label explicitly as "derived_mitigation_hours".
+CCTS Carbon Credits & Sale / Offset Desk:
+Mint rate (configurable in config.py): e.g. 1.0 ₹-Credit per 0.1 kg CO2e avoided (scaled for micro-building demo visibility, with transparent formula displayed on UI; 1 ₹-Credit = ₹10 INR per BEE/MoEFCC CCTS standard in WalletCCTS.jsx).
+Split: 70% Building / Institutional Retainable Pool (sellable / transferable), 30% Green & Rural Safety Resilience Fund (auto-routed).
+Credit Sale Flow: Institutions/sponsors can List / Sell available building credits (status: AVAILABLE -> SOLD / RETIRED) with buyer name, credit quantity, INR value, and a hash-chained transaction receipt stored in SQLite.
+5. Unified Security & SQLite WAL Schema (Single Source of Truth)
+Reconciling REsq-mesh vs Carbon-Mesh Cryptography
+
+Standardize on one HMAC verification wrapper in the unified backend while preserving backward compatibility with existing REsq-mesh tests:
+
+Edge Node Packets (POST /api/ingest, /api/ingest/batch):
+Use Carbon-Mesh canonical format (hub/ledger/security.py):
+Canonical payload string: json.dumps(payload, sort_keys=True, separators=(',', ':'))
+Signing message: f"{node}|{seq}|{ts_val}|{canonical_json(payload)}" (UTF-8)
+Signature: lowercase hex HMAC-SHA256(NODE_KEYS[node], msg)
+Replay protection: packet.seq > last_seq in devices table (409 Conflict if replayed).
+Hash chain (hub/ledger/chain.py):
+GENESIS_HASH = "0" * 64
+record_hash = SHA256(f"{prev_hash}:{node}:{seq}:{ts_str}:{payload_str}:{sig}")
+Clinical / SOS Case Capsules (POST /api/capsule):
+Keep capsule_security.py (sort_keys=True, separators=(',', ':') excluding hmac_signature, verification_status) so existing REsq-mesh tests pass unchanged, AND log every verified/tampered capsule into the unified SQLite ledger_events / readings chain.
+Unified SQLite WAL Database (backend/data/triarch.db)
+
+Combine Carbon-Mesh/hub/database.py tables (readings, emissions, factors, runs, events, recs, devices) with 4 new TRIARCH tables:
+
+breathenet_telemetry: id, ts, node, room_id, score, hazard_state, mq135, mq3, temp_c, rh_pct, flame, ldr_pct, sound_rms, current_a, power_w, fan_relay, servo_angle, lat, lng, gps_fix
+rfid_badges: uid PRIMARY KEY, role CHECK(role IN ('RESIDENT','RESPONDER')), full_name, blood_group, allergies, room_id, updated_ts
+rfid_logs: id, ts, uid, role, action CHECK(action IN ('SOS_ATTACH','ALARM_ACK','ALARM_RESET')), response_time_s, sig_ok
+carbon_credits_ledger: id, ts, tx_type CHECK(tx_type IN ('MINT','SELL','RETIRE','NGO_SPLIT')), credits_amount, inr_value, counterparty, status, record_hash
+6. Unified FastAPI Backend Spec (backend/merge_engine/service.py)
+
+Keep service.py on port 8000 as the single backend process (port Carbon-Mesh/hub/ modules into backend/triarch_hub/ and mount their routers into service.py). Do not break existing REsq-mesh endpoints used by tests!
+
+Existing Endpoints to Preserve
+Health & Clinical/SOS: GET /api/health, POST /api/capsule, POST /api/triage, GET /api/patients, GET /api/patients/{patient_id}, GET /api/timeline, GET /api/timeline/summary/{patient_id}
+Hospital, Blood Bank & Dispatch: GET /api/hospital-capacity, POST /api/hospital-capacity/reallocate, GET /api/bloodbank, POST /api/bloodbank/action, GET /api/dispatch/state, POST /api/dispatch/respond-offer, POST /api/dispatch/set-radius, POST /api/dispatch/set-location, POST /api/dispatch/timeout-offers, POST /api/dispatch/reset-demo
+Network & Failover: GET /api/network-state, POST /api/network-state/simulate, GET /api/failover/*, GET /api/security/stats, POST /api/chaos/inject, WS /ws
+Ported + New Endpoints to Add
+Method & Path	Purpose	Payload / Behavior
+POST /api/ingest	Signed ESP32 packet ingest	Validates NODE_KEYS[node], seq > last_seq, HMAC, appends to hash chain, updates BreatheNet score, checks auto-actuation + SOS trigger, calculates kWh/CO2e/credits, broadcasts TELEMETRY_TICK + CARBON_UPDATE over /ws
+POST /api/ingest/batch	Offline reconnect flush	Sorts packets by seq, runs /api/ingest sequentially, returns accepted/rejected counts
+GET /api/time	ESP32 clock sync	Returns {"server_time": time.time()}
+GET /api/devices	Node health & signature stats	Returns node, last_seen, last_seq, sig_failures, status
+GET /api/breathenet/status	Current room snapshot	Latest Node 1 & Node 2 readings, score, hazard_state, fan_relay, servo_angle, exposure_hours_avoided, active RFID card
+POST /api/breathenet/calibrate	Set room baseline	Stores current raw mq135, mq3, sound as baseline
+POST /api/breathenet/control	Manual relay/servo override	{ "fan_relay": 0|1, "servo_angle": 0..90, "auto_mode": bool } -> returned in next /api/ingest response cmd block + WS broadcast
+POST /api/breathenet/rfid-scan	Handle RFID scan	Looks up rfid_badges: if RESIDENT, attaches blood group/allergies to active SOS; if RESPONDER, logs ALARM_ACK/ALARM_RESET with response latency
+POST /api/breathenet/simulate-hazard	Stage backup trigger	{ "scenario": "SMOKE" | "ALCOHOL" | "FIRE" | "NORMAL" } for fallback if a physical sensor fails on stage (always tag source: "simulated")
+GET /api/carbon/summary	Emissions & savings	Total kwh_used, kwh_saved, co2_avoided_kg, factor_id, baseline vs optimized delta
+GET /api/carbon/wallet	CCTS wallet & market	Balance (total_credits, user_70_pct, resilience_30_pct, inr_value), transaction history
+POST /api/carbon/sale	Sell / retire credits	{ "credits": float, "buyer": str, "action": "SELL" | "RETIRE" }, validates credits <= available_70_pct, appends to carbon_credits_ledger
+POST /api/runs/start, /stop, GET /compare	Baseline vs Optimized	Port directly from Carbon-Mesh/hub/api/routes_runs.py
+GET /api/ledger/verify, GET /api/ledger/records, POST /api/ledger/tamper_demo	Cryptographic audit	Port directly from Carbon-Mesh/hub/api/routes_ledger.py (supports live 1-bit tamper demo pinpointing tampered_record_id)
+POST /api/copilot/ask	Unified 3-pillar AI Copilot	{ "question": str, "domain": "ALL" | "AIR" | "EMERGENCY" | "CARBON" }. Builds grounded context from live BreatheNet + Carbon + REsq-mesh state, calls Ollama, validates numbers via validator.py, falls back to deterministic summary if offline, always returns evaluation_source
+POST /api/resilience/toggle	Offline demo toggle	{ "offline": bool } simulates WAN loss while keeping local mesh, DB, AI fallback, and offline map active
+Unified /ws Event Types
+
+Preserve existing WS messages (INIT_STATE, NETWORK_TICK, CAPSULE_UPDATE, CAPACITY_UPDATE, BLOODBANK_UPDATE) and add:
+
+TELEMETRY_TICK (latest BreatheNet sensor + score + relay/servo state)
+BREATHENET_ALERT (fired when hazard_state escalates to DEGRADED_AIR, CRITICAL_GAS, or CRITICAL_FIRE)
+SOS_TRIGGERED (auto-created SOS CaseCapsule + GPS + RFID blood group)
+CARBON_UPDATE (updated kwh_saved, co2_avoided_kg, total_credits)
+LEDGER_UPDATE (latest record_hash, valid boolean)
+7. Unified Frontend Spec (dashboard/)
+
+Keep REsq-mesh/dashboard/ (React 19 + Vite + Tailwind v4 + Leaflet) as the frontend base. Consolidate navigation to 5 clean tabs + 1 kiosk route:
+
+5 Main Navigation Views
+City Command (TriageMap) — Default Landing Screen:
+Offline-safe Leaflet map (defaulting to 'tactical-dark' / local grid canvas fallback when WAN is offline; never rely solely on external Google tiles).
+Displays BreatheNet Building Pins (color-coded by Room Score), Active GPS SOS Pins, Verified Hospitals (live ICU beds), Blood Banks (live units), Pharmacies (oxygen/burn kits/inhalers), and Ambulances.
+Clicking an active SOS auto-highlights nearest hospital + matching Blood Group bank (pulled from RFID if scanned) + dispatch ETA.
+BreatheNet Live (Building Node & Controls):
+Giant Room Air & Safety Health Score (0–100) radial gauge + status pill (OPTIMAL, DEGRADED_AIR, CRITICAL_GAS, CRITICAL_FIRE).
+Live cards: MQ135, MQ3, Temp/RH (DHT11), Flame, LDR, ACS712 (Watts & Amps) — note: sound is factored into score breakdown tooltip, not a clutter card.
+Live Actuator Controls: Fan Relay (ON/OFF), Window/Shade Servo (0°–90°), Calibrate Baseline, Manual SOS, and RFID Last Scan (Resident Blood Group or Warden Ack).
+Impact Strip: kWh Saved, kg CO2e Avoided, and Exposure Hours Avoided.
+Emergency & Medical (REsq-mesh):
+Harm-ranked active SOS / Patient Queue (priority_score = (severity * time_sensitivity) / time_to_help).
+Integrated sub-panels/sub-tabs for Hospital Capacity, Blood Bank Network (auto-filterable by SOS patient's RFID blood group), and Emergency Pharmacy Stock.
+Delay-aware triage recommendations (Acute Stabilization vs Prolonged Field Care) + evaluation_source tag.
+Carbon & Credit Desk (Carbon-Mesh):
+Live Baseline vs. Optimized load comparison (W, kWh/h, kg CO2e/h).
+Cited emission factor breakdown (CEA v19.0: 0.716 kg CO2e/kWh).
+CCTS ₹-Credit Wallet: 70% Institutional Retainable vs 30% Rural Safety Resilience Fund bar.
+Carbon Credit Sale / Offset Form: Select amount, enter institutional buyer / offset target, click Sell / Retire Credits, and see instant hash-chained receipt.
+Trust, Ledger & AI Copilot:
+Cryptographic Verification Panel: Shows live HMAC-SHA256 signature count (VERIFIED vs TAMPERED), sequential SHA-256 hash-chain head (prev_hash -> record_hash), "Verify Full Chain", and "Simulate 1-Bit Tamper" button for judges.
+Offline Sync & Conflict Timeline: Shows offline ring-buffer batch flushes and duplicate/conflict resolution.
+Unified TRIARCH AI Copilot (also accessible via a clean floating drawer button across all tabs — serious operational tone, zero slang, explicit evaluation_source badge).
+Persistent Top Bar (NetworkBar)
+Resilience Mode Badge: Shows ONLINE vs OFFLINE MESH MODE (0 INTERNET) toggle/status + Node 1, Node 2, UNO Q heartbeat badges + Ledger VERIFIED/TAMPERED pill.
+Dedicated 2.8" Touch Kiosk Route (/kiosk)
+Designed specifically for 320×240 / 480×320 touchscreens on the Arduino UNO Q (zero sidebar, large touch targets >= 48px):
+Top row: Room Score + Hazard Status + Ledger OK badge
+Middle row: Air / Gas | Temp / RH | Power (W) | Credits
+Bottom action bar: [FAN TOGGLE] [SHADE TOGGLE] [BIG RED SOS] [RFID STATUS]
+8. Suggested File Structure in /Users/yashwanth/Documents/TRIARCH
+
+Keep existing REsq-mesh paths working and add unified modules cleanly:
+
+text
+TRIARCH/
+├── backend/
+│   ├── data/
+│   │   ├── factors.yaml              # Ported from Carbon-Mesh/data/factors.yaml
+│   │   └── triarch.db                # SQLite WAL DB (auto-created)
+│   ├── triarch_hub/                  # Ported & unified Carbon + BreatheNet modules
+│   │   ├── __init__.py
+│   │   ├── config.py
+│   │   ├── database.py               # WAL init + new BreatheNet/RFID/Credits tables
+│   │   ├── security.py               # Canonical HMAC-SHA256 + hash-chain ledger
+│   │   ├── emission_engine.py        # CEA 0.716 factor + baseline/optimized delta
+│   │   ├── breathenet_engine.py      # Room Score math, hysteresis control, SOS trigger, RFID handler
+│   │   ├── carbon_credits.py         # CCTS minting, 70/30 split, credit sale/retire
+│   │   ├── copilot.py                # Unified 3-pillar Ollama + numeric validator + fallback
+│   │   └── routes.py                 # All /api/ingest, /api/breathenet/*, /api/carbon/*, /api/ledger/*, /api/copilot/*
+│   └── merge_engine/
+│       └── service.py                # Single FastAPI entrypoint mounting triarch_hub.routes + existing REsq routes
+├── firmware/
+│   ├── common/                       # Ported crypto.c, packet.h, ring_buffer.c, unified triarch_config.h
+│   ├── breathenet_node1_esp32/       # MQ135, DHT11, Flame, LDR, Servo, OLED, optional RFID
+│   ├── breathenet_node2_esp32/       # MQ3, Sound, ACS712, Fan Relay, GPS, SOS Button
+│   └── uno_q_serial_bridge/          # Optional Python serial/ESP-NOW -> /api/ingest bridge
+├── dashboard/
+│   └── src/
+│       ├── App.jsx                   # 5-tab Command UI + /kiosk route handling
+│       └── components/
+│           ├── BreatheNetLive.jsx
+│           ├── CarbonCreditsDesk.jsx
+│           ├── TrustLedgerView.jsx
+│           ├── TriarchCopilot.jsx
+│           └── KioskView.jsx         # 2.8" touch display layout
+└── tests/
+    ├── test_breathenet_scoring.py
+    ├── test_triarch_ingest_chain.py
+    ├── test_carbon_credit_sale.py
+    └── test_sos_auto_escalation.py
+9. Verification & Acceptance Criteria for the Coding Agent
+
+Before declaring any phase complete, the coding agent must verify:
+
+No Regressions: Existing REsq-mesh suites pass:
+PYTHONPATH=. pytest --import-mode=importlib backend/merge_engine/test_merge_engine.py
+PYTHONPATH=. pytest --import-mode=importlib tests
+Crypto & Replay Tests:
+Valid node_breathe_1 / node_breathe_2 HMAC packet returns 201, extends SHA-256 hash chain, and GET /api/ledger/verify returns valid: true.
+Replayed seq <= last_seq returns 409 Conflict.
+Tampering 1 byte in payload returns 401 and logs sig_ok = 0; running POST /api/ledger/tamper_demo makes GET /api/ledger/verify return valid: false with exact tampered_record_id.
+Closed-Loop & Auto-SOS End-to-End:
+Sending high mq135 / mq3 or flame = true drops Room Score, returns cmd: {fan_relay: 1, servo_angle: 90} on ingest response, and auto-creates an active SOS on /api/patients + /api/dispatch/state + /ws.
+Scanning an RFID RESIDENT badge attaches blood group to the SOS; scanning RESPONDER logs acknowledgment latency.
+Offline Resilience:
+With OLLAMA_HOST stopped and no internet, dashboard builds (npm run build), /kiosk fits cleanly at 320×240 / 480×320, map renders in offline dark grid mode, POST /api/ingest/batch flushes buffered packets in seq order, and POST /api/copilot/ask falls back cleanly with deterministic evaluation_source.

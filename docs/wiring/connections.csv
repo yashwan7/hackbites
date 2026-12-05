@@ -1,0 +1,135 @@
+Wire,Status,Zone,Part,Terminal,Peer,Pin or endpoint,Supply,Return,Bus,Path and condition
+W001,BENCH,Core,Mac bench,USB data 1,UNO Q,JUSB1,USB 5 V,USB,ADB,Existing bench only. Gateway loopback via Mac port 18800 when forwarded.
+W002,BENCH,Core,Mac bench,USB data 2,FRDM,J10 MCU-Link,USB 5 V,USB,VCOM,Existing bench only. Mac relayed one test. Removing power loses the RAM image.
+W003,HOLD,Core,PD adapter,USB-C out,Powered hub,PD IN,Per hub PD,USB,PD,Check downstream allowance plus 5 V / 3 A available to UNO Q.
+W004,HOLD,Core,Powered hub,Upstream host lead,UNO Q,JUSB1 USB-C,5 V / 3 A,USB,USB + PD,Replaces Mac cable. Q hosts data and receives power.
+W005,HOLD,Core,Powered hub,Downstream data,FRDM,J10 MCU-Link,USB 5 V,USB,VCOM,"Cable carries VBUS, GND and data. No J11 or header wires."
+W006,RESERVE,Core,FRDM VCOM,MCU TX / RX,Onboard probe,P1_9 / P1_8,Onboard,PCB,LPUART4,Internal routing. Also J9.11 / J9.12 respectively. Leave both open.
+W007,HOLD,Core,UNO Q,Built-in radio,Private access point,2.4 GHz LAN,Own supply,None,Wi-Fi,No jumper. Keep client isolation off on the dedicated test LAN.
+W008,HOLD,Core,ESP A,Built-in radio,Private access point,2.4 GHz LAN,Own supply,None,Wi-Fi,No jumper. Keep client isolation off on the dedicated test LAN.
+W009,HOLD,Core,ESP B,Built-in radio,Private access point,2.4 GHz LAN,Own supply,None,Wi-Fi,No jumper. Keep client isolation off on the dedicated test LAN.
+W010,HOLD,Core,Phone or Mac,Built-in radio,Private access point,2.4 GHz LAN,Own supply,None,Wi-Fi,No jumper. Keep client isolation off on the dedicated test LAN.
+W011,OPTION,Core,Optional radios,All nRF24 pins,Unassigned,Open,Unpowered,None,SPI option,"Confirm count, variant, regulator and receiver first. Wi-Fi design uses no add-on radio."
+W012,OPTION,Core,Optional bridge,All USB / GPIO,Unassigned,Open,Unpowered,None,ESP-NOW option,Needs separate compatible receiver and path to Q. No bridge in the primary build.
+W013,HOLD,Core,SPI panel,VCC,Pending PCB rating,Open pending ID,Unknown,Q GND,Power,Verify regulator and current budget. Logic stays 3.3 V even if a regulated input accepts 5 V.
+W014,HOLD,Core,SPI panel,GND,UNO Q,JDIGITAL1.15 GND,Return,Q GND,Return,Common return with the verified panel supply.
+W015,HOLD,Core,SPI panel,CS,UNO Q STM32,D10 / PB9 / JDIGITAL1.11,3.3 V logic only,Q GND,Select out,Separate active-low select. Hold inactive at boot.
+W016,HOLD,Core,SPI panel,RESET,UNO Q STM32,D8 / PB4 / JDIGITAL1.9,3.3 V logic only,Q GND,GPIO out,"Panel reset only. Verify polarity, bias and timing."
+W017,HOLD,Core,SPI panel,D/C,UNO Q STM32,D9 / PB8 / JDIGITAL1.10,3.3 V logic only,Q GND,GPIO out,Command versus data for a four-wire panel.
+W018,HOLD,Core,SPI panel,SDI (MOSI),UNO Q STM32,D11 / PB15 / JDIGITAL1.12,3.3 V logic only,Q GND,SPI2 MOSI out,Display data from Q.
+W019,HOLD,Core,SPI panel,SCK,UNO Q STM32,D13 / PB13 / JDIGITAL1.14,3.3 V logic only,Q GND,SPI2 SCK out,Shared SPI clock. Set speed for each controller.
+W020,HOLD,Core,SPI panel,LED,Rated backlight circuit,Open pending ID,Unknown,Q GND,Power,Identify current limiting and polarity. No direct GPIO drive.
+W021,HOLD,Core,SPI panel,SDO (MISO),Leave open,Open,None,None,Unused,Write-only display. Prevent contention with touch output.
+W022,HOLD,Core,SPI panel,T_CLK,UNO Q STM32,D13 / PB13 / JDIGITAL1.14,3.3 V logic only,Q GND,SPI2 SCK out,Shared clock. Check touch speed.
+W023,HOLD,Core,SPI panel,T_CS,UNO Q STM32,D7 / PB2 / JDIGITAL1.8,3.3 V logic only,Q GND,Select out,Separate touch select. Hold inactive at boot.
+W024,HOLD,Core,SPI panel,T_DIN,UNO Q STM32,D11 / PB15 / JDIGITAL1.12,3.3 V logic only,Q GND,SPI2 MOSI out,Shared data from Q.
+W025,HOLD,Core,SPI panel,T_OUT,UNO Q STM32,D12 / PB14 / JDIGITAL1.13,3.3 V logic only,Q GND,SPI2 MISO in,Only touch drives MISO in this write-only TFT design.
+W026,HOLD,Core,SPI panel,T_IRQ,UNO Q STM32,D2 / PB3 / JDIGITAL1.3,3.3 V logic only,Q GND,Optional input,Leave open for polling. Check voltage and pull-up before use.
+W027,HOLD,Core,SPI panel,SD socket pins,Leave unused,Open,None,None,Unused,"Remove card. If internally shared, verify inactive SD select and bus release."
+W028,RESERVE,Core,TFT SD pads,SD_CS / SD_MOSI / SD_MISO / SD_SCK,None,Open,Off,None,Unused,Four separate pads at the left of the rear photo. Leave all open.
+W029,HOLD,A,ESP A,USB power,Single USB source,Micro-USB CP2102 board,USB 5 V,A-GND,Power,"Confirm carrier. Never parallel VIN, 5 V, 3V3 or another USB source."
+W030,HOLD,A,ESP A,GND,A-GND local return,GND,A-GND,A-GND,Return,Bond local module and actuator returns here. Use separate high-current return wires.
+W031,HOLD,A,Logic rail source,3.3 V out,A-3V3 logic bus,No GPIO,3.3 V,A-GND,Power,Choose ONE rated source after budget. External regulator output stays separate from ESP 3V3.
+W032,HOLD,A,Logic rail source,IN / GND,A-5V / A-GND,No GPIO,5 V in,A-GND,Power,"If external, use regulated 3.3 V with specified bypass parts and coordinated power sequencing."
+W033,HOLD,A,Aux supply,+5 V / return,A-5V fused rail / A-GND,No GPIO,5.0 V,A-GND,Power,"Dedicated regulated branch. Fuse for conductors, connectors and load surge. No positive tie to ESP USB."
+W034,HOLD,A,MQ135,VCC,A-5V,No GPIO,A-5V,A-GND,Power,"Confirm exact part, rail and breakout. Bare elements require a separate circuit."
+W035,HOLD,A,MQ135,GND,A-GND,No GPIO,A-5V,A-GND,Return,Local return.
+W036,HOLD,A,MQ135,AO,See endpoint,20k top of DA34,A-5V,A-GND,Analog,"Only for verified nonnegative 0 to 5 V output. Check loading, bias and peaks."
+W037,HOLD,A,MQ135,DO,See endpoint,Open,A-5V,A-GND,Unused,No digital threshold input.
+W038,HOLD,A,DA34 divider,20k far end + 10k top,ESP A,GPIO34,A-5V,A-GND,Analog,Sense junction. Use 1% parts. Never join separate divider taps.
+W039,HOLD,A,DA34 divider,10k bottom,See endpoint,A-GND,A-5V,A-GND,Analog,Return leg. Check actual ratio before attaching ADC.
+W040,HOLD,A,Bare LDR,Leg 1,See endpoint,A-3V3 via 4.7k,A-3V3,A-GND,Analog,Series resistor limits bright-end voltage.
+W041,HOLD,A,Bare LDR,Leg 2,ESP A,GPIO35,A-3V3,A-GND,Analog,Also connect a 10k resistor from this junction to A-GND. Brighter raises voltage.
+W042,HOLD,A,Dedicated flame board,VCC,A-3V3 if rated,No GPIO,A-3V3 if rated,A-GND,Power,"Use the dedicated flame board. Confirm its supply, output swing and polarity."
+W043,HOLD,A,Dedicated flame board,GND,A-GND,No GPIO,A-3V3 if rated,A-GND,Return,Local return.
+W044,HOLD,A,Dedicated flame board,DO,ESP A,GPIO32,A-3V3 if rated,A-GND,Digital,"Verify output swing, polarity and pull-up. Translate if higher than 3.3 V."
+W045,HOLD,A,Dedicated flame board,AO,See endpoint,Open,A-3V3 if rated,A-GND,Unused,Digital only. No second ADC.
+W046,HOLD,A,DHT11,VCC,A-3V3 if rated,No GPIO,A-3V3 if rated,A-GND,Power,"Verify label, voltage and carrier pin order."
+W047,HOLD,A,DHT11,GND,A-GND,No GPIO,A-3V3 if rated,A-GND,Return,Local return.
+W048,HOLD,A,DHT11,DATA / S,ESP A,GPIO4,A-3V3 if rated,A-GND,Timed data,"One effective 4.7k to A-3V3 if required. If 5 V only, redesign the bidirectional interface."
+W049,HOLD,A,DHT11,NC if present,See endpoint,Open,A-3V3 if rated,A-GND,Unused,Bare package and carrier orders differ.
+W050,HOLD,A,0.96 in OLED,VCC,A-3V3 if rated,No GPIO,A-3V3 if rated,A-GND,Power,Four-wire I2C variant only. SPI or reset variants require revision.
+W051,HOLD,A,0.96 in OLED,GND,A-GND,No GPIO,A-3V3 if rated,A-GND,Return,Local return.
+W052,HOLD,A,0.96 in OLED,SDA,ESP A,GPIO21,A-3V3 if rated,A-GND,I2C,Pull-ups only to A-3V3. Check total bus resistance.
+W053,HOLD,A,0.96 in OLED,SCL,ESP A,GPIO22,A-3V3 if rated,A-GND,I2C,"Start 100 kHz. Confirm controller, resolution and address."
+W054,HOLD,A,RC522 HW-126,3.3V,A-3V3 only,No GPIO,A-3V3 only,A-GND,Power,Confirm 3.3 V SPI board. SDA means chip select in SPI mode.
+W055,HOLD,A,RC522 HW-126,GND,A-GND,No GPIO,A-3V3 only,A-GND,Return,Local return.
+W056,HOLD,A,RC522 HW-126,SDA / SS,ESP A,GPIO27,A-3V3 only,A-GND,SPI,"Active low, idle high. 10k pull-up to A-3V3"
+W057,HOLD,A,RC522 HW-126,SCK,ESP A,GPIO18,A-3V3 only,A-GND,SPI,"Start 1 MHz, mode 0, MSB first"
+W058,HOLD,A,RC522 HW-126,MOSI,ESP A,GPIO23,A-3V3 only,A-GND,SPI,Controller to reader
+W059,HOLD,A,RC522 HW-126,MISO,ESP A,GPIO19,A-3V3 only,A-GND,SPI,Reader to controller
+W060,HOLD,A,RC522 HW-126,RST,ESP A,GPIO33,A-3V3 only,A-GND,SPI,"Active low, idle high. Verify onboard bias"
+W061,HOLD,A,RC522 HW-126,IRQ,See endpoint,Open,A-3V3 only,A-GND,Unused,Poll for badges. Passive cards have no wires.
+W062,HOLD,A,Tower Pro SG90,V+,Separate 4.8 V candidate,No GPIO,Separate 4.8 V candidate,A-GND,Power,SG90 analog reference is 4.8 V. Confirm actual unit and stall demand. Use switched fused branch.
+W063,HOLD,A,Tower Pro SG90,Return,A-GND,No GPIO,Separate 4.8 V candidate,A-GND,Return,Local return.
+W064,HOLD,A,Tower Pro SG90,SIG,Via verified interface to ESP A,GPIO13,Separate 4.8 V candidate,A-GND,PWM,Via compatible buffer if needed. Add 10k signal pulldown at MCU. Disconnect actuator power until cleared.
+W065,HOLD,A,Buzzer driver,Source / GND,A-GND,No GPIO,Rated rail TBD,A-GND,Return,Local return.
+W066,HOLD,A,Buzzer driver,IN / gate,Via driver input network to ESP A,GPIO25,Rated rail TBD,A-GND,Switch,"Proposed active-high 3.3 V driver, 1k series gate and 100k gate-to-source pulldown for a suitable MOSFET."
+W067,HOLD,A,Buzzer driver,Drain / OUT,See endpoint,Buzzer minus,Rated rail TBD,A-GND,Switch,Low-side switch. Select MOSFET by on-resistance at actual gate drive.
+W068,HOLD,A,Buzzer driver,Buzzer plus,See endpoint,Rated rail,Rated rail TBD,A-GND,Switch,"Confirm active vs passive. For inductive type add rated diode, cathode to plus, anode to switched minus."
+W069,HOLD,A,Red indicator,Cathode,A-GND,No GPIO,GPIO 3.3 V,A-GND,Return,Local return.
+W070,HOLD,A,Red indicator,Anode,Via 1k to ESP A,GPIO26,GPIO 3.3 V,A-GND,Digital,GPIO26 through 1k to anode. Low-current discrete LED only.
+W071,OPTION,A,LDR module alternative,VCC / GND,A-3V3 if rated / A-GND,No GPIO,TBD,A-GND,Power,Use instead of bare LDR only after identifying module.
+W072,OPTION,A,LDR module alternative,AO / DO,AO through matched divider to ESP A,Same A GPIO35 / DO open,TBD,A-GND,Analog,Replaces bare LDR network. Check output loading and brightness direction.
+W073,HOLD,B,ESP B,USB power,Single USB source,Micro-USB CP2102 board,USB 5 V,B-GND,Power,"Confirm carrier. Never parallel VIN, 5 V, 3V3 or another USB source."
+W074,HOLD,B,ESP B,GND,B-GND local return,GND,B-GND,B-GND,Return,Bond local module and actuator returns here. Use separate high-current return wires.
+W075,HOLD,B,Logic rail source,3.3 V out,B-3V3 logic bus,No GPIO,3.3 V,B-GND,Power,Choose ONE rated source after budget. External regulator output stays separate from ESP 3V3.
+W076,HOLD,B,Logic rail source,IN / GND,B-5V / B-GND,No GPIO,5 V in,B-GND,Power,"If external, use regulated 3.3 V with specified bypass parts and coordinated power sequencing."
+W077,HOLD,B,Aux supply,+5 V / return,B-5V fused rail / B-GND,No GPIO,5.0 V,B-GND,Power,"Dedicated regulated branch. Fuse for conductors, connectors and load surge. No positive tie to ESP USB."
+W078,HOLD,B,ACS712 if confirmed,VCC,B-5V,No GPIO,B-5V,B-GND,Power,"Confirm exact part, rail and breakout. Bare elements require a separate circuit."
+W079,HOLD,B,ACS712 if confirmed,GND,B-GND,No GPIO,B-5V,B-GND,Return,Local return.
+W080,HOLD,B,ACS712 if confirmed,OUT,See endpoint,20k top of DB32,B-5V,B-GND,Analog,"Only for verified nonnegative 0 to 5 V output. Check loading, bias and peaks."
+W081,HOLD,B,DB32 divider,20k far end + 10k top,ESP B,GPIO32,B-5V,B-GND,Analog,Sense junction. Use 1% parts. Never join separate divider taps.
+W082,HOLD,B,DB32 divider,10k bottom,See endpoint,B-GND,B-5V,B-GND,Analog,Return leg. Check actual ratio before attaching ADC.
+W083,HOLD,B,"Sound, KY type pending",VCC,TBD by module,No GPIO,TBD by module,B-GND,Power,"Confirm exact part, rail and breakout. Bare elements require a separate circuit."
+W084,HOLD,B,"Sound, KY type pending",GND,B-GND,No GPIO,TBD by module,B-GND,Return,Local return.
+W085,HOLD,B,"Sound, KY type pending",AO,See endpoint,20k top of DB35,TBD by module,B-GND,Analog,"Only for verified nonnegative 0 to 5 V output. Check loading, bias and peaks."
+W086,HOLD,B,"Sound, KY type pending",DO,See endpoint,Open,TBD by module,B-GND,Unused,No digital threshold input.
+W087,HOLD,B,DB35 divider,20k far end + 10k top,ESP B,GPIO35,TBD by module,B-GND,Analog,Sense junction. Use 1% parts. Never join separate divider taps.
+W088,HOLD,B,DB35 divider,10k bottom,See endpoint,B-GND,TBD by module,B-GND,Analog,Return leg. Check actual ratio before attaching ADC.
+W089,HOLD,B,NEO-6 carrier,VCC,TBD by carrier,No GPIO,TBD by carrier,B-GND,Power,"Confirm regulator input, logic, antenna type, startup current and supported serial rate."
+W090,HOLD,B,NEO-6 carrier,GND,B-GND,No GPIO,TBD by carrier,B-GND,Return,Local return.
+W091,HOLD,B,NEO-6 carrier,TXD,Via verified logic interface to ESP B,GPIO27,TBD by carrier,B-GND,UART,GPS transmits into ESP RX. Check logic swing and common reference. Translate if needed.
+W092,HOLD,B,NEO-6 carrier,RXD / PPS,See endpoint,Open,TBD by carrier,B-GND,Unused,Receive only. Connect antenna only to its matching RF connector.
+W093,HOLD,B,SOS button,COM,B-GND,No GPIO,ESP B 3.3 V pull-up,B-GND,Return,Local return.
+W094,HOLD,B,SOS button,NO,ESP B,GPIO25,ESP B 3.3 V pull-up,B-GND,Contact,"10k to ESP B 3V3. Use opposite switch contacts, verify continuity. Active low, debounce about 50 ms."
+W095,HOLD,B,"Relay module, type pending",VCC,TBD by module,No GPIO,TBD by module,B-GND,Power,Driver supply and pull direction depend on actual board. Match logic input and coil separately.
+W096,HOLD,B,"Relay module, type pending",Logic GND if shared,B-GND,No GPIO,TBD by module,B-GND,Return,Local return.
+W097,HOLD,B,"Relay module, type pending",Control input,Via driver to ESP B,GPIO26,TBD by module,B-GND,Digital,Through a default-off 3.3 V compatible driver. Require inactive state during reset. No raw coil or 5 V pull-up on ESP.
+W098,HOLD,B,"Relay module, type pending",JD-VCC / jumper,See endpoint,Hold as supplied,TBD by module,B-GND,TBD,"Confirm schematic, isolation, input polarity, coil supply and suppression first."
+W099,HOLD,B,"Relay module, type pending",COM,See endpoint,ACS712 IP-,VF 12 V DC,VF return,Contact,Dry contact input in separate fused DC loop.
+W100,HOLD,B,"Relay module, type pending",NO,See endpoint,Fan plus,VF 12 V DC,VF return,Contact,Normally open. Verify DC motor startup rating and contact suppression.
+W101,HOLD,B,"Relay module, type pending",NC contact,See endpoint,Open,Open,None,Unused,Insulate unused terminal.
+W102,HOLD,B,Fan loop,Supply +,See endpoint,Fuse then disconnect then ACS712 IP+,VF 12 V DC,VF return,Load,"12 V DC, owner reports 12 V, 0.8 A. Verify label, inrush, polarity, protection and connector ratings."
+W103,HOLD,B,Fan loop,ACS712 IP-,See endpoint,Relay COM,VF 12 V DC,VF return,Load,Only fan current crosses the sensor. Check terminal direction.
+W104,HOLD,B,Fan loop,Fan +,See endpoint,Relay NO,VF 12 V DC,VF return,Load,Select suppression from actual motor type.
+W105,HOLD,B,Fan loop,Fan minus,See endpoint,VF return,VF 12 V DC,VF return,Load,Return directly to load supply. Keep this loop separate under the isolated contact design.
+W106,HOLD,B,Fan loop,Tach / PWM if fitted,See endpoint,Open,VF 12 V DC,VF return,TBD,Identify extra leads and required fan control first.
+W107,HOLD,B,NEO-6 antenna,Matched RF plug,GPS carrier,Antenna jack if compatible,Per receiver,Coax shield,RF,Verify passive or active type and connector. No GPIO or direct supply wire.
+W108,HOLD,B,PIR motion,VCC,Rated rail TBD,No GPIO,Rated rail TBD,B-GND,Power,"Confirm exact board, supply and header order."
+W109,HOLD,B,PIR motion,GND,B-GND,No GPIO,Rated rail TBD,B-GND,Return,Local return.
+W110,HOLD,B,PIR motion,OUT,ESP B,GPIO18,Rated rail TBD,B-GND,Digital,"Confirm idle level, warm-up and high voltage. Translate to 3.3 V if necessary."
+W111,HOLD,B,IR obstacle,VCC,Rated rail TBD,No GPIO,Rated rail TBD,B-GND,Power,"Confirm supply and output topology, including any pull-up to VCC."
+W112,HOLD,B,IR obstacle,GND,B-GND,No GPIO,Rated rail TBD,B-GND,Return,Local return.
+W113,HOLD,B,IR obstacle,DO / OUT,ESP B,GPIO19,Rated rail TBD,B-GND,Digital,Check onboard pull-up and active level. Use 3.3 V compatible interface.
+W114,HOLD,B,IR obstacle,AO if present,See endpoint,Open,Rated rail TBD,B-GND,Unused,Digital only.
+W115,HOLD,B,Ultrasonic,VCC,Rated rail TBD,No GPIO,Rated rail TBD,B-GND,Power,Conditional on a separate TRIG and ECHO version. Check lettering underneath printed case.
+W116,HOLD,B,Ultrasonic,GND,B-GND,No GPIO,Rated rail TBD,B-GND,Return,Local return.
+W117,HOLD,B,Ultrasonic,TRIG,ESP B,GPIO22,Rated rail TBD,B-GND,Pulse,Output from ESP. Translate up only if required by sensor threshold.
+W118,HOLD,B,Ultrasonic,ECHO,ESP B,GPIO21,Rated rail TBD,B-GND,Pulse,Input through verified 3.3 V receiver. Never connect a 5 V echo directly.
+W119,HOLD,B,Water probe,VCC,Rated rail TBD,No GPIO,Rated rail TBD,B-GND,Power,Only energize a confirmed compatible sensing board. Keep terminals dry. Avoid continuous probe excitation.
+W120,HOLD,B,Water probe,GND,B-GND,No GPIO,Rated rail TBD,B-GND,Return,Local return.
+W121,HOLD,B,Water probe,S / AO,See endpoint,DB33 input,Rated rail TBD,B-GND,Analog,Check output span and loading. For a compatible 0 to 5 V source use the separate 20k / 10k circuit.
+W122,HOLD,B,Water probe,DO if present,See endpoint,Open,Rated rail TBD,B-GND,Unused,No threshold wire used.
+W123,HOLD,B,DB33 input,Conditioned tap,ESP B,GPIO33,Sensor output,B-GND,Analog,Use the verified low-voltage tap only. Buffer if required. Never exceed the ADC input range.
+W124,HOLD,B,DB33 input,Return leg,See endpoint,B-GND,Sensor output,B-GND,Analog,For divider option use 20k series and 10k from the tap to B-GND.
+W125,HOLD,B,Soil interface,VCC,Rated rail TBD,No GPIO,Rated rail TBD,B-GND,Power,Only energize a confirmed compatible sensing board. Keep terminals dry. Avoid continuous probe excitation.
+W126,HOLD,B,Soil interface,GND,B-GND,No GPIO,Rated rail TBD,B-GND,Return,Local return.
+W127,HOLD,B,Soil interface,AO,See endpoint,DB34 input,Rated rail TBD,B-GND,Analog,Check output span and loading. For a compatible 0 to 5 V source use the separate 20k / 10k circuit.
+W128,HOLD,B,Soil interface,DO if present,See endpoint,Open,Rated rail TBD,B-GND,Unused,No threshold wire used.
+W129,HOLD,B,DB34 input,Conditioned tap,ESP B,GPIO34,Sensor output,B-GND,Analog,Use the verified low-voltage tap only. Buffer if required. Never exceed the ADC input range.
+W130,HOLD,B,DB34 input,Return leg,See endpoint,B-GND,Sensor output,B-GND,Analog,For divider option use 20k series and 10k from the tap to B-GND.
+W131,HOLD,B,Soil fork,Two probe leads,Matched interface,Probe connector only,Via interface,Via interface,Resistive,Only for a two-piece FC-28 style set. Check markings. Do not attach fork directly to GPIO.
+W132,RESERVE,B,MQ7,"Heater, VCC and return",None,Leave open,OFF,Open,Deferred,Identify exact sensor and heater circuit. No power or heater-control pin assigned.
+W133,RESERVE,B,MQ7,AO if present,Future conditioned input only,GPIO36,OFF,Open,ADC1 CH0,"Reserved VP pad, no wire. Need matching carrier, heater validation, output range and sample-phase design first."
+W134,RESERVE,B,MQ7,DO if present,None,Leave open,OFF,Open,Unused,No threshold wire.

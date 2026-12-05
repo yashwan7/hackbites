@@ -1,0 +1,41 @@
+Board,GPIO or port,Function,Mode,Firmware constraint,Status
+UNO Q,JUSB1,Linux USB host,USB + PD,Requires powered hub and remote access plan,HOLD
+FRDM,J10,MCU-Link VCOM,USB device,Direct host test pending. Internal UART below,HOLD
+FRDM,P1_9 / J9.11,LPUART4 TX,ALT2 internal,Heartbeat to probe. Leave header free,RESERVE
+FRDM,P1_8 / J9.12,LPUART4 RX,ALT2 internal,Probe return route. No command receiver yet,RESERVE
+"Q, A, B",Onboard Wi-Fi,Private LAN,2.4 GHz,No GPIO. Gateway currently loopback only,HOLD
+UNO Q,D13 / PB13 / JDIGITAL1.14,SCK + T_CLK,SPI2 SCK out,Shared SPI clock. Set speed for each controller.,HOLD
+UNO Q,D11 / PB15 / JDIGITAL1.12,SDI (MOSI) + T_DIN,SPI2 MOSI out,Display data from Q.,HOLD
+UNO Q,D10 / PB9 / JDIGITAL1.11,CS,Select out,Separate active-low select. Hold inactive at boot.,HOLD
+UNO Q,D9 / PB8 / JDIGITAL1.10,D/C,GPIO out,Command versus data for a four-wire panel.,HOLD
+UNO Q,D8 / PB4 / JDIGITAL1.9,RESET,GPIO out,"Panel reset only. Verify polarity, bias and timing.",HOLD
+UNO Q,D12 / PB14 / JDIGITAL1.13,T_OUT,SPI2 MISO in,Only touch drives MISO in this write-only TFT design.,HOLD
+UNO Q,D7 / PB2 / JDIGITAL1.8,T_CS,Select out,Separate touch select. Hold inactive at boot.,HOLD
+UNO Q,D2 / PB3 / JDIGITAL1.3,T_IRQ,Optional input,Leave open for polling. Check voltage and pull-up before use.,HOLD
+UNO Q,JDIGITAL1.15,Display ground,Return,Only with verified panel supply,HOLD
+A,4,temp_c / rh_pct,Bidirectional,"DHT timing, release line high. Digital only",HOLD
+A,13,Shade command,PWM out,"50 Hz candidate. Verify pulse limits, disable JTAG",HOLD
+A,18,RFID SCK,SCK out,"Start 1 MHz, mode 0, MSB first",HOLD
+A,19,RFID MISO,MISO in,Reader to controller,HOLD
+A,21,OLED SDA,I2C data,"Open drain, confirm address",HOLD
+A,22,OLED SCL,I2C clock,"Open drain, 100 kHz initially",HOLD
+A,23,RFID MOSI,MOSI out,Controller to reader,HOLD
+A,25,Buzzer,Driver out,Default off. Tone only for compatible passive type,HOLD
+A,26,Alert LED,Digital out,"High lights LED, low at boot once configured",HOLD
+A,27,RFID SDA / SS,CS out,"Active low, idle high. 10k pull-up to A-3V3",HOLD
+A,32,flame,Digital in,Confirm polarity and idle bias,HOLD
+A,33,RFID RST,Reset out,"Active low, idle high. Verify onboard bias",HOLD
+A,34,mq135,ADC1 CH6,Raw 12-bit + stable mq135_base,HOLD
+A,35,ldr_pct,ADC1 CH7,Scale measured dark and bright endpoints,HOLD
+B,18,motion,Digital in,"Verified PIR output, omit while warming",HOLD
+B,19,obstacle,Digital in,Normalize measured active level,HOLD
+B,21,distance_cm,Timed pulse in,Omit missing echoes. Validate timing against a ruler,HOLD
+B,22,Ultrasonic trigger,Digital out,Verify sensor timing. Keep default I2C off B21/22,HOLD
+B,25,sos,Digital in,"Normally open to B-GND, idle high",HOLD
+B,26,Fan request,Driver out,"Verify polarity, boot bias, hardware enable",HOLD
+B,27,GPS receive,UART2 RX,Map explicitly. Start with verified NMEA rate,HOLD
+B,32,current_a,ADC1 CH4,"Recover volts, zero and scale for DC",HOLD
+B,33,water_raw,ADC1 CH5,water_detected after wet/dry validation,HOLD
+B,34,soil_raw,ADC1 CH6,soil_pct only after dry and wet references,HOLD
+B,35,sound_rms,ADC1 CH7,"Remove bias, RMS over a defined window",HOLD
+B,36,mq7_raw (future),ADC1 CH0,VP reservation only. Keep entire module disconnected,RESERVE

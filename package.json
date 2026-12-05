@@ -1,0 +1,7 @@
+{
+  "name": "triarch-vercel-shell",
+  "private": true,
+  "scripts": {
+    "build": "npm --prefix dashboard ci --no-audit --no-fund && npm --prefix dashboard run build"
+  }
+}

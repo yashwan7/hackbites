@@ -1,0 +1,22 @@
+Hardware,Evidence,Role,Condition
+UNO Q + FRDM-MCXN236,Previously identified,Gateway and heartbeat,Use UNO Q documentation. The generic UNO scan conflicts with prior board identification.
+Two 30-pin ESP-WROOM-32,Owner reported,"A and B, Micro-USB CP2102",Match GPIO labels on both carriers. USB type and pin count alone do not fix header positions.
+"2.8 in TFT, 240 × 320",KMRTM28028-SPI photo,"UNO Q STM32, conditional","14 labels visible. Confirm LCD and touch controllers, voltage and backlight circuit."
+"12 V DC fan, 0.8 A (owner reported)",Owner report,B dry-contact loop,9.6 W nominal. Verify physical label and starting current before selecting protection.
+SG90 9 g,Owner reported,A shade model,"Confirm actual voltage range, startup and stall. Keep load power isolated."
+MQ135 / DHT11,Owner reported,A air and climate,"Confirm breakout pin order, DHT rail and pull-up."
+RC522 HW-126,Owner reported,A badge reader,Verify SPI order and 3.3 V header.
+NEO-6 GPS,Family reported,B receive only,"Read carrier code, input voltage, logic levels and antenna type."
+0.96 in OLED,Likely I2C SSD1306,A display,"Check interface, voltage, address and controller."
+KY-037 or KY-038,Unconfirmed,B acoustic input,"Confirm an analog output, bias, gain and voltage range."
+SRD-05VDC-SL-C,Tentative coil marking,B relay,"Need PCB and IN pin circuit, active level, suppression and coil supply."
+MQ3 absent,Owner confirmed two cans,No physical input,Omit legacy alcohol fields. B34 now belongs to the soil probe.
+Current module,IC unconfirmed,B32 reserved,Need IC marking and sensitivity. Test at actual fan load against a reference meter before trusting readings.
+Flame / LDR / buzzer,Reported present,A reservations,"Verify flame board, LDR type, buzzer driver and indicator LED."
+SOS pushbutton,Reported present,B25 reserved,Confirm normally open contact or explicitly defer physical SOS.
+MQ7,Owner reported,"B36 reserved, no wire","Hold all leads until the exact heater, power and sampling requirements are verified."
+ESP-01 ESP8266,Owner reported,"Spare, all pins open",Both ESP32s already provide local Wi-Fi.
+Ultrasonic in red case,Interface unknown,"B22 trigger, B21 echo",Identify pin labels inside the printed case. Check the return voltage first.
+PIR / IR obstacle module,HC-SR501 tentative,B18 / B19 corridor cues,"Verify each output, polarity and warm-up. No patient tracking."
+FC-28 / water level,Soil model tentative,B34 soil / B33 water,Facilities context only. Check sensing boards and calibration.
+Other kit parts,Unassigned,Leave disconnected,"Includes loose cells, speakers, motors, Bluetooth, joystick and unidentified radio boards."
