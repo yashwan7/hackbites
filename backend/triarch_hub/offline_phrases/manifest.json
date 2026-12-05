@@ -1,0 +1,109 @@
+{
+  "phrases": {
+    "help_coming": {
+      "english": "Help is coming",
+      "languages": {
+        "en-IN": {
+          "text": "Help is coming",
+          "audio_file": "help_coming_en-IN.wav",
+          "bytes": 45202,
+          "reviewed": true
+        },
+        "kn-IN": {
+          "text": "ಸಹಾಯ ಬರುತ್ತಿದೆ",
+          "audio_file": "help_coming_kn-IN.wav",
+          "bytes": 75308,
+          "reviewed": false
+        },
+        "hi-IN": {
+          "text": "मदद आ रही है।",
+          "audio_file": "help_coming_hi-IN.wav",
+          "bytes": 45202,
+          "reviewed": false
+        },
+        "ta-IN": {
+          "text": "உதவி வருகிறது.",
+          "audio_file": "help_coming_ta-IN.wav",
+          "bytes": 64018,
+          "reviewed": false
+        },
+        "te-IN": {
+          "text": "సహాయం వస్తోంది",
+          "audio_file": "help_coming_te-IN.wav",
+          "bytes": 71544,
+          "reviewed": false
+        }
+      }
+    },
+    "in_pain": {
+      "english": "Are you in pain?",
+      "languages": {
+        "en-IN": {
+          "text": "Are you in pain?",
+          "audio_file": "in_pain_en-IN.wav",
+          "bytes": 41440,
+          "reviewed": true
+        },
+        "kn-IN": {
+          "text": "ನಿಮಗೆ ನೋವು ಇದೆಯೇ?",
+          "audio_file": "in_pain_kn-IN.wav",
+          "bytes": 79072,
+          "reviewed": false
+        },
+        "hi-IN": {
+          "text": "क्या आपको दर्द हो रहा है?",
+          "audio_file": "in_pain_hi-IN.wav",
+          "bytes": 105414,
+          "reviewed": false
+        },
+        "ta-IN": {
+          "text": "உங்களுக்கு வலி இருக்கிறதா?",
+          "audio_file": "in_pain_ta-IN.wav",
+          "bytes": 71544,
+          "reviewed": false
+        },
+        "te-IN": {
+          "text": "మీకు నొప్పి ఉందా?",
+          "audio_file": "in_pain_te-IN.wav",
+          "bytes": 75308,
+          "reviewed": false
+        }
+      }
+    },
+    "press_button": {
+      "english": "Press the button if you need us",
+      "languages": {
+        "en-IN": {
+          "text": "Press the button if you need us",
+          "audio_file": "press_button_en-IN.wav",
+          "bytes": 79072,
+          "reviewed": true
+        },
+        "kn-IN": {
+          "text": "ನಿಮಗೆ ನಮ್ಮ ಅವಶ್ಯಕತೆ ಇದ್ದಲ್ಲಿ ಆ ಗುಂಡಿಯನ್ನು ಒತ್ತಿರಿ.",
+          "audio_file": "press_button_kn-IN.wav",
+          "bytes": 214546,
+          "reviewed": false
+        },
+        "hi-IN": {
+          "text": "यदि आपको हमारी आवश्यकता हो तो बटन दबाएँ।",
+          "audio_file": "press_button_hi-IN.wav",
+          "bytes": 180678,
+          "reviewed": false
+        },
+        "ta-IN": {
+          "text": "தேவைப்பட்டால், அந்த பொத்தானை அழுத்தவும்.",
+          "audio_file": "press_button_ta-IN.wav",
+          "bytes": 124230,
+          "reviewed": false
+        },
+        "te-IN": {
+          "text": "మీకు మాకు అవసరమైతే ఆ బటన్ నొక్కండి.",
+          "audio_file": "press_button_te-IN.wav",
+          "bytes": 131756,
+          "reviewed": false
+        }
+      }
+    }
+  }
+}
