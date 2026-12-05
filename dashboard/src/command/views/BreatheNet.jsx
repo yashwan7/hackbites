@@ -15,7 +15,7 @@ const HAZARD = {
   OPTIMAL: "Within prototype thresholds", DEGRADED_AIR: "Review room air", CRITICAL_FIRE: "Flame warning", CRITICAL_GAS: "Air warning",
 };
 const hazardTone = (h) => (h?.startsWith("CRITICAL") ? "bad" : h === "OPTIMAL" ? "ok" : h === "DEGRADED_AIR" ? "warn" : "muted");
-const scoreColor = (s, h) => (h?.startsWith("CRITICAL") ? "#f87171" : s == null ? "#5b6a7e" : s < 35 ? "#f87171" : s < 70 ? "#fbbf24" : "#2dd4bf");
+const scoreColor = (s, h) => (h?.startsWith("CRITICAL") ? "#f87171" : s == null ? "#8a98a8" : s < 35 ? "#f87171" : s < 70 ? "#fbbf24" : "#2563eb");
 
 const LABELS = {
   mq135: ["MQ135 air · raw", " counts"], temp_c: ["Temperature", " °C"], rh_pct: ["Humidity", " %"], flame: ["Flame input", ""],
@@ -102,8 +102,8 @@ export default function BreatheNet({ ov, st, act, busy }) {
         <Card title="Room index" icon={Gauge} sub={pts.length ? pts.length + " recorded samples" : ""}>
           {pts.length > 1 ? (
             <>
-              <LineChart points={pts} series={[{ key: "score", label: "Room index", color: "#2dd4bf", unit: "", digits: 1 }]} domain={[0, 100]} band={[70, 100]} />
-              <Legend series={[{ key: "s", label: "Room index (0–100)", color: "#2dd4bf" }]} />
+              <LineChart points={pts} series={[{ key: "score", label: "Room index", color: "#2563eb", unit: "", digits: 1 }]} domain={[0, 100]} band={[70, 100]} />
+              <Legend series={[{ key: "s", label: "Room index (0–100)", color: "#2563eb" }]} />
             </>
           ) : (
             <Empty icon={History} title="No recorded samples yet">Trends appear after the gateway stores readings.</Empty>
@@ -122,8 +122,8 @@ export default function BreatheNet({ ov, st, act, busy }) {
         <Card title="Gas sensors" icon={Wind} sub="raw ADC counts">
           {pts.length > 1 ? (
             <>
-              <LineChart points={pts} series={[{ key: "mq135", label: "MQ135", color: "#2dd4bf", unit: "", digits: 0 }, { key: "mq7_raw", label: "MQ7", color: "#a78bfa", unit: "", digits: 0 }]} />
-              <Legend series={[{ key: "a", label: "MQ135 air", color: "#2dd4bf" }, { key: "b", label: "MQ7 raw (Node B)", color: "#a78bfa" }]} />
+              <LineChart points={pts} series={[{ key: "mq135", label: "MQ135", color: "#2563eb", unit: "", digits: 0 }, { key: "mq7_raw", label: "MQ7", color: "#7c3aed", unit: "", digits: 0 }]} />
+              <Legend series={[{ key: "a", label: "MQ135 air", color: "#2563eb" }, { key: "b", label: "MQ7 raw (Node B)", color: "#7c3aed" }]} />
             </>
           ) : (
             <Empty icon={History} title="No recorded samples yet" />

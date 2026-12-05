@@ -92,7 +92,7 @@ export function LineChart({ points, series, height = 180, domain, xKey = "ts", b
         {h && <line className="hover-line" x1={sx(h[xKey])} x2={sx(h[xKey])} y1={pad.t} y2={H - pad.b} vectorEffect="non-scaling-stroke" />}
         {h &&
           series.map((s) =>
-            h[s.key] == null ? null : <circle key={s.key} cx={sx(h[xKey])} cy={sy(h[s.key])} r="3.5" fill={s.color} stroke="#0d141f" strokeWidth="2" vectorEffect="non-scaling-stroke" />,
+            h[s.key] == null ? null : <circle key={s.key} cx={sx(h[xKey])} cy={sy(h[s.key])} r="3.5" fill={s.color} stroke="#ffffff" strokeWidth="2" vectorEffect="non-scaling-stroke" />,
           )}
       </svg>
       {h && (

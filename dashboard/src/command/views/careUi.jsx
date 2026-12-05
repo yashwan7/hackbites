@@ -34,7 +34,7 @@ export const mmss = (s) => {
 export function GoldenBar({ remaining, total = 3600 }) {
   const frac = Math.max(0, Math.min(1, remaining / total));
   const over = remaining < 0;
-  const color = over ? "#f87171" : frac < 0.25 ? "#fbbf24" : "#2dd4bf";
+  const color = over ? "#f87171" : frac < 0.25 ? "#fbbf24" : "#2563eb";
   return (
     <div className="cx-golden" title={over ? "Golden hour elapsed" : "Golden hour remaining"}>
       <div className="bar">

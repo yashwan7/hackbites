@@ -4,7 +4,7 @@ import { AlertTriangle, CheckCircle2, CircleAlert, X } from "lucide-react";
 export function Logo() {
   return (
     <svg viewBox="0 0 42 40" fill="none" aria-hidden="true">
-      <path d="M21 3 39 35H29L16 12Z" fill="#2dd4bf" />
+      <path d="M21 3 39 35H29L16 12Z" fill="#60a5fa" />
       <path d="M14 16 3 35H13L19 25Z" fill="#0e9f94" />
       <path d="M20.8 28 17 35H25Z" fill="#a7f3e8" />
     </svg>

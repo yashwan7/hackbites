@@ -277,7 +277,7 @@ export default function Reports({ st, ov, act, busy }) {
                 <div className="cx-reslist" style={{ maxHeight: 420 }}>
                   {list.map((r) => (
                     <button key={r.id} className={"cx-res" + (r.id === pick ? " sel" : "")} onClick={() => setOpen(r.id)}>
-                      <span className="ico" style={{ "--c": r.narrative_source.startsWith("ollama") ? "#38bdf8" : "#2dd4bf" }}><FileText /></span>
+                      <span className="ico" style={{ "--c": r.narrative_source.startsWith("ollama") ? "#0284c7" : "#2563eb" }}><FileText /></span>
                       <span className="txt">
                         <b>{words(r.kind)} report{r.subject ? " · " + r.subject : ""}</b>
                         <small>{stamp(r.created_at)} · {r.narrative_source.startsWith("ollama") ? "AI narrative" : "deterministic"}</small>

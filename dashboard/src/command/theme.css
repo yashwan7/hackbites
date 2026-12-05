@@ -1,21 +1,22 @@
 /* TRIARCH Command design system. Scoped to .cx so legacy consoles keep their styles. */
 .cx, .cx-toasts {
-  --bg: #060a11;
-  --bg-2: #0a0f18;
-  --panel: #0d141f;
-  --panel-2: #111a27;
-  --panel-3: #16212f;
-  --line: rgba(148, 170, 196, 0.1);
-  --line-2: rgba(148, 170, 196, 0.18);
-  --text: #e7eef6;
-  --text-2: #b4c1d1;
-  --muted: #8494a8;
-  --faint: #5b6a7e;
-  --accent: #2dd4bf;
-  --accent-ink: #04231f;
-  --accent-soft: rgba(45, 212, 191, 0.12);
-  --cyan: #38bdf8;
-  --blue: #60a5fa;
+  /* REsq-mesh inspired: graphite navigation, white workspace, blue signal. */
+  --bg: #f4f6f8;
+  --bg-2: #ffffff;
+  --panel: #ffffff;
+  --panel-2: #ffffff;
+  --panel-3: #eef2f6;
+  --line: rgba(31, 45, 61, 0.12);
+  --line-2: rgba(31, 45, 61, 0.2);
+  --text: #172231;
+  --text-2: #344255;
+  --muted: #657386;
+  --faint: #8a98a8;
+  --accent: #2563eb;
+  --accent-ink: #ffffff;
+  --accent-soft: rgba(37, 99, 235, 0.1);
+  --cyan: #0284c7;
+  --blue: #2563eb;
   --violet: #a78bfa;
   --red: #f87171;
   --red-strong: #ef4444;
@@ -27,7 +28,7 @@
   --pink: #fb7185;
   --radius: 12px;
   --radius-sm: 8px;
-  --shadow: 0 1px 0 rgba(255, 255, 255, 0.03) inset, 0 12px 32px -18px rgba(0, 0, 0, 0.8);
+  --shadow: 0 1px 0 rgba(255, 255, 255, 0.9) inset, 0 10px 24px -18px rgba(15, 23, 42, 0.35);
   --font: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   --mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
 }
@@ -35,8 +36,8 @@
 
   min-height: 100vh;
   background:
-    radial-gradient(1200px 600px at 70% -200px, rgba(56, 189, 248, 0.07), transparent 60%),
-    radial-gradient(900px 500px at -10% 110%, rgba(45, 212, 191, 0.05), transparent 60%),
+    radial-gradient(1200px 600px at 70% -200px, rgba(37, 99, 235, 0.08), transparent 60%),
+    radial-gradient(900px 500px at -10% 110%, rgba(100, 116, 139, 0.06), transparent 60%),
     var(--bg);
   color: var(--text);
   font: 14px/1.5 var(--font);
@@ -67,7 +68,7 @@
 .cx button:hover:not(:disabled), .cx .btn:hover { background: var(--panel-3); border-color: rgba(148, 170, 196, 0.3); text-decoration: none; }
 .cx button:disabled { opacity: .45; cursor: not-allowed; }
 .cx .btn-primary { background: var(--accent); color: var(--accent-ink); border-color: transparent; font-weight: 600; }
-.cx .btn-primary:hover:not(:disabled) { background: #5eead4; border-color: transparent; }
+.cx .btn-primary:hover:not(:disabled) { background: #1d4ed8; border-color: transparent; }
 .cx .btn-danger { background: var(--red-strong); color: #fff; border-color: transparent; font-weight: 600; }
 .cx .btn-danger:hover:not(:disabled) { background: #dc2626; border-color: transparent; }
 .cx .btn-ghost { background: transparent; border-color: transparent; color: var(--text-2); }
@@ -86,8 +87,21 @@
 
 /* ---- sidebar ---- */
 .cx-side {
+  --bg: #1b222b;
+  --bg-2: #151b22;
+  --panel: #222b35;
+  --panel-2: #252f3a;
+  --panel-3: #303c49;
+  --line: rgba(226, 232, 240, 0.12);
+  --line-2: rgba(226, 232, 240, 0.22);
+  --text: #edf2f7;
+  --text-2: #c4cfdb;
+  --muted: #9aa8b7;
+  --faint: #718092;
+  --accent: #60a5fa;
+  --accent-soft: rgba(96, 165, 250, 0.14);
   position: sticky; top: 0; height: 100vh; display: flex; flex-direction: column; gap: 6px;
-  padding: 18px 14px; border-right: 1px solid var(--line); background: rgba(8, 12, 20, 0.7);
+  padding: 18px 14px; border-right: 1px solid #303b47; background: #1b222b;
   backdrop-filter: blur(8px); overflow-y: auto;
 }
 .cx-brand { display: flex; align-items: center; gap: 10px; padding: 2px 8px 16px; }
@@ -118,7 +132,7 @@
 .cx-main { min-width: 0; display: flex; flex-direction: column; }
 .cx-top {
   position: sticky; top: 0; z-index: 900; display: flex; align-items: center; gap: 12px; padding: 12px 24px;
-  border-bottom: 1px solid var(--line); background: rgba(6, 10, 17, 0.82); backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--line); background: rgba(255, 255, 255, 0.92); backdrop-filter: blur(10px);
 }
 .cx-top h1 { font-size: 17px; font-weight: 600; letter-spacing: -.01em; }
 .cx-top .crumb { color: var(--faint); font-size: 12px; display: flex; align-items: center; gap: 6px; }
@@ -300,4 +314,4 @@ button.cx-chip { height: 28px; }
   .cx-stat .value { font-size: 20px; }
 }
 @media (prefers-reduced-motion: reduce) { .cx *, .cx *::before { animation: none !important; transition: none !important; } }
-body:has(> #root > .cx) { margin: 0; background: #060a11; color-scheme: dark; }
+body:has(> #root > .cx) { margin: 0; background: #f4f6f8; color-scheme: light; }

@@ -43,7 +43,7 @@ export default function Carbon({ ov, st, act, busy }) {
         <Card title="Baseline vs optimized" icon={BarChart3} action={<Badge tone={cmp.status === "available" ? "ok" : "muted"}>{words(cmp.status || "no_pair")}</Badge>}>
           {base && opt ? (
             <div className="cx-bars">
-              {[["Baseline", base, "#94a3b8"], ["Optimized", opt, "#2dd4bf"]].map(([name, r, col]) => (
+              {[["Baseline", base, "#94a3b8"], ["Optimized", opt, "#2563eb"]].map(([name, r, col]) => (
                 <div key={name}>
                   <span>
                     {name} <small className="cx-faint">#{r.id}</small>

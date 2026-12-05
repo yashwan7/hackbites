@@ -113,7 +113,7 @@ function NodeLink({ w, definitions }) {
 }
 
 const TREND = {
-  pdr: [{ key: "a", label: "Node A", color: "#2dd4bf", unit: " %", digits: 1 }, { key: "b", label: "Node B", color: "#a78bfa", unit: " %", digits: 1 }],
+  pdr: [{ key: "a", label: "Node A", color: "#2563eb", unit: " %", digits: 1 }, { key: "b", label: "Node B", color: "#7c3aed", unit: " %", digits: 1 }],
 };
 
 function Trends({ revision }) {

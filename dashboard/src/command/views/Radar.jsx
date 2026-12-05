@@ -135,7 +135,6 @@ export default function Radar({ res, st, act, busy }) {
               <g className="sweep">
                 <path d={`M${R} ${R} L${R} 14 A${R - 14} ${R - 14} 0 0 1 ${R + (R - 14) * Math.sin(Math.PI / 5)} ${R - (R - 14) * Math.cos(Math.PI / 5)} Z`} fill="url(#sweep)" />
               </g>
-
               {sPos && (
                 <line
                   x1={R}
@@ -152,7 +151,7 @@ export default function Radar({ res, st, act, busy }) {
               {res.incident && (
                 <circle cx={R} cy={R} r="14" fill="none" stroke="rgba(239,68,68,.55)" strokeWidth="1.5" />
               )}
-              <circle cx={R} cy={R} r="7" pointerEvents="none" fill={res.incident ? "#ef4444" : "#2dd4bf"} stroke="#fff" strokeWidth="2" />
+              <circle cx={R} cy={R} r="7" pointerEvents="none" fill={res.incident ? "#ef4444" : "#2563eb"} stroke="#fff" strokeWidth="2" />
 
               {visible.map((u) => {
                 const [x, y] = pos(u);
@@ -163,11 +162,11 @@ export default function Radar({ res, st, act, busy }) {
                   <g key={u.key} onClick={() => setSelKey(u.key)} style={{ cursor: "pointer", opacity: out ? 0.35 : 1 }}>
                     <circle cx={x} cy={y} r="15" fill="transparent" />
                     {u.kind === "hospital" ? (
-                      <rect x={x - (isSel ? 7 : 5)} y={y - (isSel ? 7 : 5)} width={isSel ? 14 : 10} height={isSel ? 14 : 10} rx="2" fill={fill} stroke="#060a11" strokeWidth="2" />
+                      <rect x={x - (isSel ? 7 : 5)} y={y - (isSel ? 7 : 5)} width={isSel ? 14 : 10} height={isSel ? 14 : 10} rx="2" fill={fill} stroke="#f4f6f8" strokeWidth="2" />
                     ) : u.kind === "blood" ? (
-                      <polygon points={`${x},${y - 7} ${x + 7},${y} ${x},${y + 7} ${x - 7},${y}`} fill={fill} stroke="#060a11" strokeWidth="2" />
+                      <polygon points={`${x},${y - 7} ${x + 7},${y} ${x},${y + 7} ${x - 7},${y}`} fill={fill} stroke="#f4f6f8" strokeWidth="2" />
                     ) : (
-                      <circle cx={x} cy={y} r={isSel ? 9 : 6} fill={fill} stroke="#060a11" strokeWidth="2" />
+                      <circle cx={x} cy={y} r={isSel ? 9 : 6} fill={fill} stroke="#f4f6f8" strokeWidth="2" />
                     )}
                     {isSel && <circle cx={x} cy={y} r="15" fill="none" stroke={fill} opacity=".65" />}
                     <title>{u.callsign + " · " + km(u.distance_km) + " · " + Math.round(u.brg) + "° " + compass(u.brg)}</title>

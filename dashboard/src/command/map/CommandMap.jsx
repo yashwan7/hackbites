@@ -107,7 +107,7 @@ export default function CommandMap({ data, layers, setLayers, visible, selected,
     const g = overlay.current;
     g.clearLayers();
     const inc = !!data.incident;
-    const tint = inc ? "#f87171" : "#2dd4bf";
+    const tint = inc ? "#f87171" : "#2563eb";
     for (const r of [1000, 3000])
       L.circle([anchor.lat, anchor.lng], {
         radius: r,
