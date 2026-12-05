@@ -1,0 +1,275 @@
+.tri-lang {
+  --lg-surface: #ffffff;
+  --lg-surface-2: #f4f4f5;
+  --lg-border: #e4e4e7;
+  --lg-ink: #09090b;
+  --lg-sub: #52525b;
+  --lg-accent: #18181b;
+  --lg-accent-ink: #ffffff;
+  --lg-warn: #d97706;
+  --lg-warn-soft: #fffbeb;
+  --lg-bad: #dc2626;
+  --lg-bad-soft: #fef2f2;
+  --lg-ok: #059669;
+  --lg-ok-soft: #ecfdf5;
+  font-family: "Noto Sans", "Noto Sans Kannada", "Noto Sans Devanagari", "Noto Sans Tamil", "Noto Sans Telugu", "Nirmala UI", system-ui, sans-serif;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  color: var(--lg-ink);
+}
+
+.cx .tri-lang {
+  --lg-surface: var(--panel-2);
+  --lg-surface-2: var(--panel-3);
+  --lg-border: var(--line-2);
+  --lg-ink: var(--text);
+  --lg-sub: var(--muted);
+  --lg-accent: var(--accent);
+  --lg-accent-ink: var(--accent-ink);
+  --lg-warn: var(--amber);
+  --lg-warn-soft: var(--amber-soft);
+  --lg-bad: var(--red);
+  --lg-bad-soft: var(--red-soft);
+  --lg-ok: var(--green);
+  --lg-ok-soft: var(--green-soft);
+}
+
+.station .tri-lang {
+  --lg-surface: #ffffff;
+  --lg-surface-2: #f4f4f5;
+  --lg-border: #e4e4e7;
+  --lg-ink: #09090b;
+  --lg-sub: #52525b;
+  --lg-accent: #18181b;
+  --lg-accent-ink: #ffffff;
+  --lg-warn: #d97706;
+  --lg-warn-soft: #fffbeb;
+  --lg-bad: #dc2626;
+  --lg-bad-soft: #fef2f2;
+  --lg-ok: #059669;
+  --lg-ok-soft: #ecfdf5;
+}
+
+.tri-lang-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(112px, 1fr));
+  gap: 8px;
+}
+
+.tri-lang-btn {
+  min-height: 48px !important;
+  height: auto !important;
+  padding: 8px 10px !important;
+  border-radius: 10px !important;
+  border: 1px solid var(--lg-border) !important;
+  background: var(--lg-surface) !important;
+  color: var(--lg-ink) !important;
+  display: flex !important;
+  flex-direction: column;
+  align-items: flex-start !important;
+  justify-content: center;
+  gap: 2px !important;
+  cursor: pointer;
+}
+
+.tri-lang-btn[aria-pressed="true"] {
+  border-color: var(--lg-accent) !important;
+  background: var(--lg-surface-2) !important;
+  box-shadow: 0 0 0 1px var(--lg-accent);
+}
+
+.tri-lang-btn b {
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.25;
+}
+
+.tri-lang-btn small {
+  font-size: 11px;
+  color: var(--lg-sub);
+}
+
+.tri-lang-consent {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  border: 1px solid var(--lg-border);
+  background: var(--lg-surface-2);
+  font-size: 12.5px;
+  color: var(--lg-ink);
+  cursor: pointer;
+}
+
+.tri-lang-consent input {
+  width: 18px !important;
+  height: 18px !important;
+  margin-top: 2px;
+  flex: none;
+}
+
+.tri-lang-talk {
+  min-height: 54px !important;
+  height: auto !important;
+  padding: 12px 16px !important;
+  border-radius: 12px !important;
+  width: 100%;
+  justify-content: center !important;
+  font-weight: 600 !important;
+  font-size: 14px !important;
+  background: var(--lg-accent) !important;
+  color: var(--lg-accent-ink) !important;
+  border: 0 !important;
+  touch-action: none;
+  user-select: none;
+}
+
+.tri-lang-talk.recording {
+  background: var(--lg-bad) !important;
+  color: #ffffff !important;
+}
+
+.tri-lang-box {
+  padding: 12px;
+  border-radius: 10px;
+  border: 1px solid var(--lg-border);
+  background: var(--lg-surface-2);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.tri-lang-warn {
+  padding: 9px 12px;
+  border-radius: 9px;
+  border: 1px solid var(--lg-warn);
+  background: var(--lg-warn-soft);
+  color: var(--lg-ink);
+  font-size: 12.5px;
+}
+
+.tri-lang-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+}
+
+.tri-lang-row button,
+.tri-lang-action {
+  min-height: 44px !important;
+}
+
+.tri-lang-input {
+  width: 100%;
+  min-height: 44px;
+  padding: 8px 10px !important;
+  border-radius: 8px;
+  border: 1px solid var(--lg-border);
+  background: var(--lg-surface);
+  color: var(--lg-ink);
+  font: inherit;
+}
+
+.tri-lang-phrases {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.tri-lang-chip {
+  min-height: 40px !important;
+  height: auto !important;
+  padding: 6px 10px !important;
+  border-radius: 999px !important;
+  font-size: 12px !important;
+  border: 1px solid var(--lg-border) !important;
+  background: var(--lg-surface) !important;
+  color: var(--lg-ink) !important;
+}
+
+.tri-lang-feed {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  max-height: 260px;
+  overflow-y: auto;
+}
+
+.tri-lang-msg {
+  padding: 10px 12px;
+  border-radius: 10px;
+  border: 1px solid var(--lg-border);
+  background: var(--lg-surface);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.tri-lang-msg.staff {
+  border-left: 3px solid var(--lg-ok);
+}
+
+.tri-lang-msg.patient {
+  border-left: 3px solid var(--lg-warn);
+}
+
+.tri-lang-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  font-size: 11.5px;
+  color: var(--lg-sub);
+}
+
+.tri-lang-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 600;
+  border: 1px solid var(--lg-border);
+  background: var(--lg-surface-2);
+}
+
+.tri-lang-pill.warn {
+  border-color: var(--lg-warn);
+  background: var(--lg-warn-soft);
+}
+
+.tri-lang-pill.ok {
+  border-color: var(--lg-ok);
+  background: var(--lg-ok-soft);
+}
+
+.tri-lang-indic {
+  font-family: "Noto Sans Kannada", "Noto Sans Devanagari", "Noto Sans Tamil", "Noto Sans Telugu", "Nirmala UI", system-ui, sans-serif;
+  font-size: 15px;
+  line-height: 1.5;
+}
+
+@media print {
+  body:has(.tri-lang-printable) * {
+    visibility: hidden !important;
+  }
+  .tri-lang-printable,
+  .tri-lang-printable * {
+    visibility: visible !important;
+    color: #000000 !important;
+    background: #ffffff !important;
+  }
+  .tri-lang-printable {
+    position: fixed;
+    left: 0;
+    top: 0;
+    width: 100%;
+    padding: 18px;
+  }
+  .tri-lang-noprint {
+    display: none !important;
+  }
+}

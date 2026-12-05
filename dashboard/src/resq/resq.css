@@ -1,0 +1,247 @@
+@import "tailwindcss";
+@import "leaflet/dist/leaflet.css";
+
+.rq {
+  --bg-main: #06090f;
+  --sidebar-grad-start: #06090f;
+  --sidebar-grad-mid: #0a0f18;
+  --sidebar-grad-end: #0f1623;
+  --card-bg: #0d121a;
+  --card-bg-2: #121824;
+  --inset-bg: #080c12;
+  --text-primary: #f1f5f9;
+  --text-secondary: #cbd5e1;
+  --text-muted: #94a3b8;
+  --accent-blue: #3b82f6;
+  --accent-blue-dark: #2563eb;
+  --accent-cyan: #38bdf8;
+  --accent-teal: #2dd4bf;
+  --accent-red: #f87171;
+  --border-main: rgba(148, 163, 184, 0.12);
+  background:
+    radial-gradient(1100px 560px at 72% -160px, rgba(56, 189, 248, 0.06), transparent 60%),
+    radial-gradient(860px 460px at 0% 105%, rgba(255, 51, 75, 0.045), transparent 60%),
+    var(--bg-main);
+  color: var(--text-primary);
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+
+/* ================= OBSIDIAN BLACK TACTICAL CLINICAL SURFACES ================= */
+
+.rq .nm-flat {
+  background: linear-gradient(180deg, #101621 0%, #0c1119 100%) !important;
+  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.03) inset, 0 14px 32px -18px rgba(0, 0, 0, 0.85) !important;
+  border: 1px solid rgba(148, 163, 184, 0.12) !important;
+  border-radius: 16px;
+}
+
+.rq .nm-convex {
+  background: linear-gradient(145deg, #151c29, #0e141e) !important;
+  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.04) inset, 0 10px 24px -12px rgba(0, 0, 0, 0.8) !important;
+  border: 1px solid rgba(148, 163, 184, 0.16) !important;
+  border-radius: 14px;
+}
+
+.rq .nm-concave {
+  background: linear-gradient(145deg, #0b1018, #121925) !important;
+  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.02) inset, 0 8px 20px -12px rgba(0, 0, 0, 0.8) !important;
+  border: 1px solid rgba(148, 163, 184, 0.12) !important;
+  border-radius: 14px;
+}
+
+.rq .nm-inset {
+  background: #080c12 !important;
+  box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.65) !important;
+  border: 1px solid rgba(148, 163, 184, 0.1) !important;
+  border-radius: 12px;
+}
+
+.rq .nm-btn {
+  background: #131a26 !important;
+  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.04) inset, 0 4px 12px rgba(0, 0, 0, 0.45) !important;
+  border: 1px solid rgba(148, 163, 184, 0.18) !important;
+  color: #e2e8f0 !important;
+  border-radius: 12px;
+  transition: all 0.15s ease;
+  cursor: pointer;
+}
+
+.rq .nm-btn:hover {
+  background: #192233 !important;
+  border-color: rgba(56, 189, 248, 0.45) !important;
+  color: #38bdf8 !important;
+  box-shadow: 0 4px 16px rgba(56, 189, 248, 0.14) !important;
+}
+
+.rq .nm-btn:active, .rq .nm-btn-pressed {
+  background: #0d131d !important;
+  box-shadow: inset 0 2px 5px rgba(0, 0, 0, 0.6) !important;
+  transform: scale(0.985);
+}
+
+.rq .nm-btn-accent {
+  background: linear-gradient(135deg, #2563eb, #1d4ed8) !important;
+  box-shadow: 0 4px 16px rgba(37, 99, 235, 0.35) !important;
+  border: 1px solid rgba(96, 165, 250, 0.45) !important;
+  color: #ffffff !important;
+  border-radius: 12px;
+  font-weight: 700;
+  transition: all 0.15s ease;
+  cursor: pointer;
+}
+
+.rq .nm-btn-accent:hover {
+  background: linear-gradient(135deg, #3b82f6, #2563eb) !important;
+  box-shadow: 0 6px 20px rgba(59, 130, 246, 0.45) !important;
+}
+
+.rq .nm-badge {
+  background: rgba(37, 99, 235, 0.16) !important;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.3) !important;
+  border: 1px solid rgba(96, 165, 250, 0.35) !important;
+  color: #93c5fd !important;
+  border-radius: 9999px;
+}
+
+.rq .nm-alert-inset {
+  background: rgba(127, 29, 29, 0.24) !important;
+  box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.45) !important;
+  border: 1px solid rgba(248, 113, 113, 0.38) !important;
+  color: #fca5a5 !important;
+  border-radius: 12px;
+}
+
+.rq .nm-alert-inset * {
+  color: #fca5a5 !important;
+}
+
+/* Form controls */
+.rq select,
+.rq option {
+  background-color: #0b1018 !important;
+  color: #f1f5f9 !important;
+}
+
+/* Global Dark-Obsidian Color Harmonization inside .rq */
+.rq [class*="text-[#F8FAFC]"],
+.rq [class*="text-[#F5F5F5]"],
+.rq [class*="text-[#1A241C]"],
+.rq [class*="text-[#0f172a]"],
+.rq [class*="text-[#0B0B0D]"],
+.rq .text-black { color: #f8fafc !important; }
+
+.rq [class*="text-[#334155]"],
+.rq [class*="text-[#556455]"],
+.rq [class*="text-[#556558]"],
+.rq [class*="text-[#536253]"],
+.rq .text-gray-700 { color: #cbd5e1 !important; }
+
+.rq [class*="text-[#94A3B8]"],
+.rq [class*="text-[#A1A1AA]"],
+.rq [class*="text-[#64748B]"],
+.rq [class*="text-[#71717A]"],
+.rq [class*="text-[#758475]"],
+.rq [class*="text-[#758375]"],
+.rq [class*="text-[#7A8A7C]"],
+.rq .text-gray-500 { color: #94a3b8 !important; }
+
+.rq [class*="text-[#2D6A4F]"],
+.rq [class*="text-[#138808]"],
+.rq [class*="text-[#059669]"] { color: #34d399 !important; }
+.rq [class*="bg-[#2D6A4F]"] { background-color: #059669 !important; }
+.rq [class*="text-[#52B788]"] { color: #2dd4bf !important; }
+.rq [class*="bg-[#52B788]"] { background-color: #2dd4bf !important; }
+.rq [class*="text-[#1d4ed8]"],
+.rq [class*="text-[#2563eb]"],
+.rq [class*="text-[#0080FF]"] { color: #60a5fa !important; }
+.rq [class*="text-[#C84B31]"],
+.rq .text-red-800 { color: #fb7185 !important; }
+.rq [class*="text-[#B45309]"],
+.rq .text-amber-800,
+.rq .text-amber-900 { color: #fbbf24 !important; }
+
+/* Dark Obsidian Card & Tint Harmonization */
+.rq .bg-white,
+.rq [class*="bg-white/40"],
+.rq [class*="bg-white/50"],
+.rq [class*="bg-white/60"],
+.rq [class*="bg-white/70"],
+.rq [class*="bg-white/80"],
+.rq [class*="bg-white/90"],
+.rq [class*="bg-white/95"],
+.rq .bg-gray-100,
+.rq [class*="bg-[#F7F4ED]"],
+.rq [class*="bg-[#F4F7F5]"],
+.rq [class*="bg-[#EFECE6]"],
+.rq [class*="bg-[#EAE4D8]"],
+.rq [class*="bg-[#E8E4DA]"],
+.rq [class*="bg-[#E8EFE9]"],
+.rq [class*="bg-[#E5DFD4]"],
+.rq [class*="bg-[#131519]"],
+.rq [class*="bg-[#141416]"],
+.rq [class*="bg-[#1C1C20]"],
+.rq [class*="bg-[#14171D]"],
+.rq [class*="bg-[#181B22]"] { background-color: #0f1520 !important; }
+
+.rq [class*="bg-[#0B0B0D]"],
+.rq [class*="bg-[#eef2f7]"] { background-color: #070a10 !important; }
+
+.rq .bg-red-50,
+.rq [class*="bg-red-50/"] { background-color: rgba(127, 29, 29, 0.22) !important; }
+.rq .bg-amber-50,
+.rq .bg-amber-100,
+.rq [class*="bg-[#FFF7ED]"] { background-color: rgba(120, 53, 15, 0.24) !important; }
+.rq [class*="bg-[#eff6ff]"] { background-color: rgba(30, 58, 138, 0.25) !important; }
+
+/* Borders */
+.rq [class*="border-white/[0.04]"],
+.rq [class*="border-white/[0.02]"],
+.rq [class*="border-white/[0.03]"],
+.rq [class*="border-white/[0.06]"],
+.rq [class*="border-white/[0.08]"],
+.rq [class*="border-white/60"],
+.rq [class*="border-white/80"],
+.rq [class*="border-black/5"],
+.rq [class*="border-black/10"],
+.rq [class*="border-[#35353B]"],
+.rq [class*="border-[#D8D0C0]"],
+.rq [class*="border-[#D5CEBF]"],
+.rq [class*="border-[#DDD6C7]"],
+.rq .border-gray-300 { border-color: rgba(148, 163, 184, 0.14) !important; }
+.rq .border-red-200 { border-color: rgba(248, 113, 113, 0.28) !important; }
+.rq .border-amber-200,
+.rq .border-amber-300 { border-color: rgba(251, 191, 36, 0.28) !important; }
+
+@keyframes soft-pulse {
+  0% { transform: scale(1); opacity: 1; }
+  50% { transform: scale(1.04); opacity: 0.88; }
+  100% { transform: scale(1); opacity: 1; }
+}
+
+.rq .clinical-pulse {
+  animation: soft-pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+.rq .leaflet-container {
+  background-color: #070b12 !important;
+  font-family: inherit !important;
+  border-radius: 16px !important;
+  z-index: 10;
+}
+
+.rq .leaflet-popup-content-wrapper {
+  background: #0f1622 !important;
+  color: #f1f5f9 !important;
+  border: 1px solid rgba(148, 163, 184, 0.2) !important;
+  border-radius: 12px !important;
+  box-shadow: 0 12px 30px -4px rgba(0, 0, 0, 0.75) !important;
+}
+
+.rq .leaflet-popup-tip {
+  background: #0f1622 !important;
+}
+
+.rq ::-webkit-scrollbar { width: 6px; height: 6px; }
+.rq ::-webkit-scrollbar-track { background: #070a10; }
+.rq ::-webkit-scrollbar-thumb { background: #1e293b; border-radius: 4px; }
+.rq ::-webkit-scrollbar-thumb:hover { background: #3b82f6; }
