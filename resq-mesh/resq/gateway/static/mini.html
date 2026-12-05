@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=320, initial-scale=1">
+<title>REsq-mesh mini</title>
+<style>
+  html,body{margin:0;width:320px;height:240px;overflow:hidden;background:#0f1419;color:#e8eef4;font:14px system-ui,sans-serif}
+  #wrap{height:220px;display:flex;flex-direction:column;justify-content:space-between;padding:10px;box-sizing:border-box}
+  #score{font-size:84px;font-weight:800;line-height:1;text-align:center}
+  #band{text-align:center;font-size:20px;font-weight:700}
+  .row{display:flex;justify-content:space-between;font-size:14px}
+  #sos{font-size:13px;text-align:center;min-height:18px}
+</style>
+</head>
+<body>
+<div role="note" style="height:20px;font-size:11px;text-align:center">MQTT lab · simulated dispatch</div>
+<div id="wrap">
+  <div class="row"><span id="net">Internet: ?</span><span id="inside">— inside</span></div>
+  <div id="score">--</div>
+  <div id="band">-</div>
+  <div id="sos"></div>
+</div>
+<script>
+// 320x240 view for a small screen. Polls once per second (no libraries).
+const C = { safe: "#2fbf71", warn: "#f2b632", danger: "#ef4444" };
+async function tick() {
+  try {
+    const s = await (await fetch("/api/state")).json();
+    if (s.env) {
+      const b = s.band;
+      document.getElementById("score").textContent = s.env.score;
+      document.getElementById("score").style.color = C[b];
+      document.getElementById("band").textContent = { safe: "NORMAL FIXTURE", warn: "DRILL WARNING", danger: "DRILL ALERT" }[b];
+      document.body.style.background = b === "danger" ? "#3a0f12" : "#0f1419";
+    }
+    document.getElementById("net").textContent = s.internet ? "Internet: ON" : "Internet: OFF";
+    document.getElementById("inside").textContent = `${s.people.inside ?? "—"} inside`;
+    const last = (s.sos || [])[0];
+    document.getElementById("sos").textContent = !last ? "" : last.status === "acknowledged"
+      ? `Demo ack · estimated ETA ${last.ack.eta_min} min` : "SOS sending…";
+  } catch (e) {}
+}
+tick(); setInterval(tick, 1000);
+</script>
+</body>
+</html>

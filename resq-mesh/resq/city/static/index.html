@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>REsq-mesh | City control room</title>
+<link rel="stylesheet" href="/static/vendor/leaflet/leaflet.css">
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<p role="note">MQTT software lab · All hospitals, units, capacity and dispatch decisions below are simulated. No emergency service is contacted.</p>
+<header>
+  <h1>REsq-mesh · City control room</h1>
+  <span id="count" class="pill">0 active incidents</span>
+  <span id="link" class="pill">Link: connecting</span>
+  <button class="ghost" id="resetDemo" title="Clear incidents and restore registry">Reset demo</button>
+</header>
+<div class="wrap">
+  <div class="mapwrap"><div id="map"></div><div class="legend"><span style="color:#ef4444">●</span> SOS &nbsp;<span style="color:#4c9ffe">●</span> Hospital &nbsp;<span style="color:#c026d3">●</span> Blood bank &nbsp;<span style="color:#2fbf71">●</span> Free unit &nbsp;<span style="color:#8b9bab">●</span> Busy unit</div><div class="notice" id="tileNote" style="display:none">Offline map tiles not installed: run tools/download_tiles.py once (with internet)</div></div>
+  <aside>
+    <div class="card"><h2>Incidents</h2><div id="incidents"><div class="t">Waiting for SOS…</div></div></div>
+    <div class="card" id="detailCard" style="display:none"><h2>Dispatch decision</h2><div id="detail"></div></div>
+    <div class="card"><h2>Hospital capacity (simulated)</h2><table id="hosp"></table></div>
+    <div class="card"><h2>Blood banks: O- units (simulated)</h2><table id="banks"></table></div>
+    <div class="card"><h2>Rejected packets (security)</h2><div id="rejected"><div class="t">None</div></div></div>
+  </aside>
+</div>
+<script src="/static/vendor/leaflet/leaflet.js"></script>
+<script src="/static/app.js"></script>
+</body>
+</html>

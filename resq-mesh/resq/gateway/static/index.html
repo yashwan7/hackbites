@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>REsq-mesh | Building</title>
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<p role="note">MQTT software lab · Inputs are unverified until hardware integration. Resource assignments and actuator actions are demonstrations; no real dispatch.</p>
+<header>
+  <h1>REsq-mesh · Building <span id="bid">-</span></h1>
+  <span id="internet" class="pill">Internet: checking</span>
+  <span id="link" class="pill">Gateway link: connecting</span>
+  <div class="nodes" id="nodes"></div>
+</header>
+<div id="banner" class="banner"></div>
+<main>
+  <section>
+    <div class="card gauge">
+      <h2>Prototype room index</h2>
+      <svg viewBox="0 0 240 150" aria-label="Health score gauge">
+        <path d="M20 130 A100 100 0 0 1 220 130" fill="none" stroke="#2a3542" stroke-width="18" stroke-linecap="round"/>
+        <path id="arc" d="M20 130 A100 100 0 0 1 220 130" fill="none" stroke="#2fbf71" stroke-width="18"
+              stroke-linecap="round" pathLength="100" stroke-dasharray="0 100"/>
+        <text id="scoreText" x="120" y="118" text-anchor="middle" font-size="46" font-weight="800" fill="#e8eef4">--</text>
+      </svg>
+      <div id="bandText" class="bandlabel">-</div>
+    </div>
+    <div class="card" style="margin-top:16px">
+      <h2>People inside (RFID, consented)</h2>
+      <div class="big" id="inside">—</div>
+      <div class="t" id="lastTap" style="color:var(--quiet);font-size:12px;margin-top:6px">no taps yet</div>
+    </div>
+    <div class="card" style="margin-top:16px">
+      <h2>Power line</h2>
+      <div class="grid">
+        <div class="metric"><div class="k">Current</div><div class="v" id="amps">-</div><div class="u">A (ACS712)</div></div>
+        <div class="metric"><div class="k">Appliance power</div><div class="v" id="relay">-</div><div class="u">relay</div></div>
+      </div>
+    </div>
+  </section>
+  <section>
+    <div class="card">
+      <h2>Sensors</h2>
+      <div class="grid" style="grid-template-columns:repeat(3,1fr)">
+        <div class="metric"><div class="k">Smoke / toxic air</div><div class="v" id="mq135">-</div><div class="u">x clean-air (MQ135)</div></div>
+        <div class="metric"><div class="k">Legacy MQ3 fixture</div><div class="v" id="mq3">-</div><div class="u">Simulation only · not fitted</div></div>
+        <div class="metric"><div class="k">Flame</div><div class="v" id="flame">-</div><div class="u">IR flame sensor</div></div>
+        <div class="metric"><div class="k">Temperature</div><div class="v" id="temp">-</div><div class="u">°C (DHT11)</div></div>
+        <div class="metric"><div class="k">Humidity</div><div class="v" id="hum">-</div><div class="u">% (DHT11)</div></div>
+        <div class="metric"><div class="k">Sound level</div><div class="v" id="sound">-</div><div class="u">0-100</div></div>
+        <div class="metric"><div class="k">Light</div><div class="v" id="lux">-</div><div class="u">LDR (drops in smoke)</div></div>
+      </div>
+    </div>
+    <div class="card" style="margin-top:16px">
+      <h2>Last 5 minutes</h2>
+      <canvas id="chart"></canvas>
+    </div>
+  </section>
+  <section>
+    <div class="card">
+      <h2>SOS to emergency services</h2>
+      <ul class="log" id="sosList"><li class="t">No SOS sent</li></ul>
+    </div>
+    <div class="card" style="margin-top:16px">
+      <h2>Alerts and local actions</h2>
+      <ul class="log" id="alerts"><li class="t">No alerts</li></ul>
+      <div style="margin-top:12px"><button id="reset">Warden reset</button></div>
+    </div>
+  </section>
+</main>
+<script src="/static/vendor/chart.umd.min.js"></script>
+<script src="/static/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,11 @@
+__pycache__/
+*.pyc
+.venv/
+.pytest_cache/
+*.db
+*.db-wal
+*.db-shm
+resq/city/tiles/
+secrets.h
+.pio/
+.vscode/
