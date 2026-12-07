@@ -23,6 +23,8 @@
 </div>
 
 ---
+Website link : https://hackbites-triarch.vercel.app
+
 
 > **One project, one mission.** TRIARCH is the integrated product and primary repository; REsq Mesh is the emergency-response platform and research lineage. **BreatheNet** supplies environmental intelligence, **Nirantara** represents connectivity analytics, **Laya** is a transparent decision layer, and **Carbon Mesh** supplies energy evidence. These are cooperating modules—not competing products.
 
